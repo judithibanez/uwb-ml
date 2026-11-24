@@ -2,6 +2,7 @@
 
   python ui\\server.py --source sim
   python ui\\server.py --source csv --model results\\gb\\model.joblib --csv placa\\dataset_D07\\ml_dataset.csv
+  python ui\\server.py --source live --model results\\gb\\model.joblib --live placa\\UWB_proyecto_v4\\codigo_radar
 """
 import argparse
 import asyncio
@@ -26,6 +27,9 @@ async def pump():
     if ARGS["source"] == "csv":
         from sources.ml_adapter import events
         gen = events(CFG, ARGS["csv"], ARGS["model"], ARGS["session"])
+    elif ARGS["source"] == "live":
+        from sources.live_adapter import events
+        gen = events(CFG, ARGS["live"], ARGS["model"])
     else:
         from sources.sim import events
         gen = events(CFG)
@@ -78,16 +82,19 @@ if __name__ == "__main__":
     import sys
     sys.path.insert(0, str(UI_DIR))
     p = argparse.ArgumentParser()
-    p.add_argument("--source", choices=["sim", "csv"], default="sim")
-    p.add_argument("--model", help=".joblib (solo con --source csv)")
+    p.add_argument("--source", choices=["sim", "csv", "live"], default="sim")
+    p.add_argument("--model", help=".joblib (con --source csv o live)")
     p.add_argument("--csv", help="ml_dataset.csv (solo con --source csv)")
+    p.add_argument("--live", help="live.csv, carpeta cir_* o carpeta de sesiones de la placa (solo con --source live)")
     p.add_argument("--session")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
     a = p.parse_args()
     if a.source == "csv" and not (a.model and a.csv):
         p.error("--source csv necesita --model y --csv")
-    ARGS.update(source=a.source, model=a.model, csv=a.csv, session=a.session)
+    if a.source == "live" and not (a.model and a.live):
+        p.error("--source live necesita --model y --live")
+    ARGS.update(source=a.source, model=a.model, csv=a.csv, live=a.live, session=a.session)
     server = uvicorn.Server(uvicorn.Config(app, host=a.host, port=a.port))
     if sys.platform == "win32":
         # El loop Proactor lanza ConnectionResetError al cerrar sockets; Selector no.

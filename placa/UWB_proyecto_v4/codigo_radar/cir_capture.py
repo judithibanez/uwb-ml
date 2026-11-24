@@ -60,6 +60,32 @@ def parse_cir_blocks(data):
     return blocks
 
 
+def append_live_row(clean_rx1, t):
+    """Anade al vuelo una fila a live.csv (la lee la interfaz): CIR limpio de la antena 1 + ultima distancia/AoA.
+
+    Columnas como ml_dataset.csv (rx1_i_<t>, rx1_q_<t>, tap 0 = 0 m). Se hace flush en cada fila.
+    """
+    if not (cfg.is_cir_save and st.cir_dir):
+        return
+    sig = clean_rx1[cfg.SAMPLE_OFFSET:]
+    path = os.path.join(st.cir_dir, "live.csv")
+    new = not os.path.exists(path)
+    with st.presence_lock:
+        pl = dict(st.presence_last)
+    # La placa solo notifica cuando cambia el estado (detectada/perdida): la ultima medida vale hasta "Presence Lost"
+    fresh = pl["t"] is not None and pl["present"]
+    meta = "%.3f,%d,%s,%s" % (t, int(fresh), "%.0f" % pl["dist_cm"] if fresh else "",
+                              "%.0f" % pl["aoa_deg"] if fresh else "")
+    with open(path, "a") as f:
+        if new:
+            n = len(sig)
+            f.write("time_epoch,presence,dist_cm,aoa_deg,"
+                    + ",".join("rx1_i_%d" % k for k in range(n)) + ","
+                    + ",".join("rx1_q_%d" % k for k in range(n)) + "\n")
+        f.write(meta + "," + ",".join("%d" % v for v in sig.real) + ","
+                + ",".join("%d" % v for v in sig.imag) + "\n")
+
+
 def handle_cir_fragment(uci_hdr, uci_payload):
     
     gid = uci_hdr[0] & 0x0F
@@ -103,6 +129,7 @@ def handle_cir_fragment(uci_hdr, uci_payload):
                     st.win_clean.clear()
                 if ready_before:
                     push_frame(clean, filt, len(st.cir_all) - 1, st.cir_times[-1])
+                    append_live_row(clean[0], st.cir_times[-1])
                 if ready_before and (not st.avg_state["frozen"]) and len(st.win_clean) < cfg.AVG_WINDOW:
                     st.win_raw.append(cur)
                     st.win_clean.append(clean)
