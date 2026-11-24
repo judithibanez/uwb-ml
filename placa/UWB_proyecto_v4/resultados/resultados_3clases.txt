@@ -1,0 +1,65 @@
+4422 filas (187 descartadas por DUDOSO) de 33 sesiones
+Filas por etiqueta: {'FUERA_ZONA': 1823, 'FUERA_NO_ZONA_O_NADIE': 1322, 'DENTRO': 1277}
+Rasgos (9): energia_cerca_db, energia_lejos_db, pico_residuo_db, tap_pico_residuo_m, tap_fuerte_m, coherencia_RX, ratio_potencia_RX_db, fase_sin, fase_cos  [SIN columnas del detector]
+
+== Acierto al dejar cada sesion fuera (el modelo NO la ha visto)
+   dataset_A01             69.2 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_A02             96.7 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B01            100.0 %   (clase real: FUERA_ZONA)
+   dataset_B01_2           96.8 %   (clase real: FUERA_ZONA)
+   dataset_B02            100.0 %   (clase real: FUERA_ZONA)
+   dataset_B03             87.0 %   (clase real: FUERA_ZONA)
+   dataset_B04            100.0 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B05            100.0 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B05_2          100.0 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B07_dreta       90.9 %   (clase real: FUERA_ZONA)
+   dataset_B07_izq        100.0 %   (clase real: FUERA_ZONA)
+   dataset_B08_dreta       51.6 %   (clase real: FUERA_ZONA)
+   dataset_B08_izq         91.7 %   (clase real: FUERA_ZONA)
+   dataset_B09             94.2 %   (clase real: FUERA_ZONA)
+   dataset_B11             94.1 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B12             98.6 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B13             83.2 %   (clase real: FUERA_ZONA)
+   dataset_B14             96.3 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B15             97.3 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B16            100.0 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B17             90.9 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B18            100.0 %   (clase real: FUERA_NO_ZONA_O_NADIE)
+   dataset_B20             96.1 %   (clase real: FUERA_ZONA)
+   dataset_C01             97.7 %   (clase real: DENTRO)
+   dataset_C02             98.4 %   (clase real: DENTRO)
+   dataset_C03             79.1 %   (clase real: DENTRO)
+   dataset_C05             76.7 %   (clase real: DENTRO)
+   dataset_C06            100.0 %   (clase real: DENTRO)
+   dataset_C07             91.0 %   (clase real: DENTRO)
+   dataset_C08            100.0 %   (clase real: DENTRO)
+   dataset_C11             92.0 %   (clase real: DENTRO)
+   dataset_C13             97.5 %   (clase real: DENTRO)
+   dataset_D06             79.3 %   (clase real: DENTRO)
+
+Acierto total: 91.9 %
+
+Matriz de confusion (filas = real, columnas = prediccion):
+                       DENTRO  FUERA_NO_ZONA_O_NADIE  FUERA_ZONA
+DENTRO                   1161                     76          40
+FUERA_NO_ZONA_O_NADIE     103                   1197          22
+FUERA_ZONA                 87                     32        1704
+
+                       precision    recall  f1-score   support
+
+               DENTRO      0.859     0.909     0.884      1277
+FUERA_NO_ZONA_O_NADIE      0.917     0.905     0.911      1322
+           FUERA_ZONA      0.965     0.935     0.950      1823
+
+             accuracy                          0.919      4422
+            macro avg      0.914     0.916     0.915      4422
+         weighted avg      0.920     0.919     0.919      4422
+
+FALSA APERTURA (no era FUERA_ZONA y el modelo dijo FUERA_ZONA): 2.4 %
+FALLO DE APERTURA (era FUERA_ZONA y el modelo dijo otra cosa):   6.5 %
+
+(La importancia de cada rasgo no se ha calculado; anade --importancia si la quieres, tarda mas.)
+
+Modelo entrenado con todas las sesiones guardado en modelo_rf.joblib
+
+Tiempo total: 57 s

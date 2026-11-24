@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+data/
+results/
+*.png
+.DS_Store
+results_synthetic/
+*.zip
+*.joblib
+placa/UWB_proyecto_v4/grabaciones/
+placa/UWB_proyecto_v4/codigo_radar/**/*.npy
+.claude/settings.local.json
+placa/UWB_proyecto_v4/codigo_radar/cir_*/
+placa/UWB_proyecto_v4/codigo_radar/dataset_*/
+*.bin
+*.npz
+*.npy

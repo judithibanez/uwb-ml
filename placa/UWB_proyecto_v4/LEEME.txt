@@ -1,0 +1,37 @@
+PROYECTO UWB v3 - TODO EN UNA CARPETA
+=====================================
+
+EMPIEZA AQUI
+  1. Descomprime el zip entero en una carpeta (por ejemplo en Documentos).
+  2. Doble clic en  1_construir_dataset.bat
+     -> crea grabaciones\dataset_total.xlsx y dataset_total.csv (33 sesiones; las grabaciones ya estan incluidas).
+  3. Doble clic en  2_entrenar_random_forest.bat  (3 clases)  o  3_entrenar_abrir_o_no.bat  (FUERA_ZONA contra el resto).
+
+Si doble clic no funciona, abre una terminal en esta carpeta y ejecuta:
+  py ml\construir_todo.py documentos\plantilla_sesiones_completa.xlsx grabaciones --excel
+
+QUE HAY
+  grabaciones\   36 sesiones (A01-A02, B01-B20, C01-C13, D01-D06). Version ligera: solo cir_clean_all.npy (recortado a los 64 primeros taps, hasta ~8,7 m; el dataset usa solo los taps 9-31) y presence_track.csv.
+                 tramos_extra.csv: etiquetas por tramos de las sesiones que cambian de clase (B11-B18).
+  documentos\    plantilla_sesiones_completa.xlsx  (UNA FILA POR SESION, YA RELLENA: clase, notas y pendientes)
+                 plantilla_sesiones.xlsx (en blanco), escenarios_ML.xlsx (matriz de escenarios), coherencia_RX.xlsx
+  ml\            construir_todo.py, construir_dataset.py, entrenar_random_forest.py (opcion --binario), predecir.py, etc.
+  codigo_radar\  programa para grabar con la placa (main.py) y el detector de presencia
+  analisis\      reproducir_sesiones.py, comparacion_dentro_fuera.png, trayectorias_B11_B13.png
+  resultados\    resultados_3clases.txt y resultados_abrir_o_no.txt (salida del entrenamiento con estos datos)
+  modelo_rf.joblib   modelo de 3 clases entrenado con las 33 sesiones
+  README_detallado.md   explicacion completa
+
+COMO SE ETIQUETA (columna "Clase" de la plantilla)
+  DENTRO, FUERA_ZONA, FUERA_NO_ZONA, NADIE  -> toda la sesion (o entre los segundos de entrada y salida).
+  TRAMOS     -> la sesion cambia de clase: sus tramos estan en grabaciones\tramos_extra.csv (sesion,t_ini_s,t_fin_s,etiqueta).
+  PENDIENTE  -> faltan datos; la sesion NO entra en el dataset.
+
+PENDIENTE (importante)
+  - D01, D02, D03 (transiciones): faltan los segundos en que se cruza la puerta y cuando se abre/cierra. Al abrir la puerta la energia
+    sube ~30 dB y se queda alta. Cuando los tengais, anadidlos a tramos_extra.csv y cambiad PENDIENTE por TRAMOS en la plantilla.
+  - Las sesiones C (dentro) y D06 estan como DENTRO durante TODA la sesion, incluidos los segundos antes de que la persona entre.
+  - B11-B18: los tramos salen de la distancia que mide el detector, no de una medida vuestra (provisional).
+  - Zona de desbloqueo de 1,5 m: supuesto, por confirmar con MobileKnowledge.
+  - B08_dreta (60 grados a la derecha): el modelo falla (~52 % de acierto). D06 (abrir y cerrar sin salir): 79 %.
+  - Evaluacion: se deja UNA SESION entera fuera cada vez.
