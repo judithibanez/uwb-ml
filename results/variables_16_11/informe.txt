@@ -1,0 +1,91 @@
+Datos: data/real/dataset_total_16_11.csv — 4422 ventanas, 33 sesiones
+Métrica principal: exactitud equilibrada en las 25 sesiones limpias (sin dataset_B11, dataset_B12, dataset_B13, dataset_B14, dataset_B15, dataset_B16, dataset_B17, dataset_B18), media de 30 tests
+
+REFERENCIA (las 8 del CIR, lo que se usa ahora) / CON LAS 14:
+  Random Forest      CIR 0.926 (falsos INSIDE 0.041, no detectados 0.107) | 14 vars 0.943 (falsos INSIDE 0.023, no detectados 0.091)
+  Gradient Boosting  CIR 0.929 (falsos INSIDE 0.051, no detectados 0.092) | 14 vars 0.939 (falsos INSIDE 0.052, no detectados 0.070)
+  SVM (RBF)          CIR 0.956 (falsos INSIDE 0.018, no detectados 0.070) | 14 vars 0.953 (falsos INSIDE 0.026, no detectados 0.069)
+  Regla del detector  0.839 (falsos INSIDE 0.242, no detectados 0.079); acierto DENTRO 0.609, FUERA_ZONA 0.921, FUERA_NO_ZONA 1.000
+
+CADA VARIABLE SOLA (media ± desviación):
+  energia_cerca_db            Random 0.927±0.045  Gradie 0.961±0.036  SVM (R 0.959±0.038
+  pico_residuo_db             Random 0.824±0.124  Gradie 0.857±0.142  SVM (R 0.874±0.147
+  score_medio  ·det           Random 0.793±0.075  Gradie 0.865±0.101  SVM (R 0.871±0.103
+  score_max  ·det             Random 0.771±0.074  Gradie 0.854±0.100  SVM (R 0.872±0.101
+  energia_lejos_db            Random 0.715±0.094  Gradie 0.835±0.130  SVM (R 0.853±0.132
+  coherencia_RX               Random 0.780±0.105  Gradie 0.809±0.122  SVM (R 0.812±0.122
+  dist_detector_m  ·det       Random 0.780±0.137  Gradie 0.790±0.151  SVM (R 0.810±0.155
+  tap_pico_residuo_m          Random 0.833±0.110  Gradie 0.831±0.111  SVM (R 0.671±0.158
+  detector_presente  ·det     Random 0.735±0.120  Gradie 0.736±0.120  SVM (R 0.735±0.120
+  ratio_potencia_RX_db        Random 0.613±0.050  Gradie 0.716±0.089  SVM (R 0.715±0.096
+  dist_std_m  ·det            Random 0.706±0.089  Gradie 0.713±0.089  SVM (R 0.621±0.079
+  pendiente_m_s  ·det         Random 0.705±0.087  Gradie 0.713±0.091  SVM (R 0.495±0.057
+  tap_fuerte_m                Random 0.624±0.175  Gradie 0.621±0.173  SVM (R 0.592±0.173
+  fase_RX                     Random 0.513±0.074  Gradie 0.521±0.135  SVM (R 0.546±0.190
+
+QUITAR UNA (8 del CIR); cambio medio, y en cuántos de los tests mejora/empeora:
+  ratio_potencia_RX_db        Random +0.007 (23/6)  Gradie -0.001 (17/13)  SVM (R -0.020 (12/17)
+  tap_pico_residuo_m          Random -0.001 (11/17)  Gradie -0.006 (8/22)  SVM (R -0.004 (12/15)
+  energia_cerca_db            Random +0.007 (19/10)  Gradie +0.007 (13/17)  SVM (R -0.022 (8/19)
+  coherencia_RX               Random +0.009 (24/5)  Gradie -0.003 (11/14)  SVM (R -0.010 (6/19)
+  energia_lejos_db            Random +0.013 (20/6)  Gradie +0.004 (19/9)  SVM (R -0.010 (2/23)
+  pico_residuo_db             Random +0.010 (15/15)  Gradie +0.009 (16/14)  SVM (R -0.011 (6/21)
+  tap_fuerte_m                Random +0.009 (19/9)  Gradie +0.002 (16/8)  SVM (R -0.002 (11/13)
+  fase_RX                     Random +0.015 (20/7)  Gradie +0.019 (17/12)  SVM (R +0.009 (17/12)
+
+QUITAR UNA (14 variables); cambio medio, y en cuántos de los tests mejora/empeora:
+  tap_pico_residuo_m          Random -0.009 (5/24)  Gradie -0.012 (3/27)  SVM (R +0.000 (10/14)
+  energia_cerca_db            Random +0.003 (14/16)  Gradie +0.001 (14/15)  SVM (R -0.025 (4/23)
+  ratio_potencia_RX_db        Random -0.006 (8/15)  Gradie -0.003 (8/20)  SVM (R -0.008 (11/17)
+  dist_detector_m  ·det       Random -0.004 (13/14)  Gradie -0.009 (9/19)  SVM (R -0.004 (6/15)
+  coherencia_RX               Random -0.003 (6/16)  Gradie -0.002 (15/15)  SVM (R -0.003 (8/18)
+  tap_fuerte_m                Random -0.003 (9/17)  Gradie -0.002 (12/16)  SVM (R -0.000 (11/12)
+  score_max  ·det             Random -0.004 (7/20)  Gradie -0.001 (10/17)  SVM (R +0.000 (7/12)
+  energia_lejos_db            Random +0.001 (16/10)  Gradie +0.000 (14/12)  SVM (R -0.005 (9/15)
+  pendiente_m_s  ·det         Random -0.002 (8/13)  Gradie +0.002 (14/9)  SVM (R -0.002 (10/16)
+  score_medio  ·det           Random -0.003 (9/15)  Gradie +0.004 (16/9)  SVM (R +0.001 (9/9)
+  dist_std_m  ·det            Random +0.000 (12/11)  Gradie +0.000 (11/15)  SVM (R +0.004 (19/5)
+  detector_presente  ·det     Random -0.001 (7/14)  Gradie +0.005 (13/13)  SVM (R +0.001 (16/8)
+  pico_residuo_db             Random +0.002 (11/16)  Gradie +0.011 (14/16)  SVM (R -0.005 (5/22)
+  fase_RX                     Random -0.000 (11/16)  Gradie +0.009 (15/13)  SVM (R +0.005 (15/13)
+
+GRUPOS:
+  energía + posición + detector     Random 0.935  Gradie 0.945  SVM (R 0.960
+  energía + posición + RX + detectorRandom 0.943  Gradie 0.939  SVM (R 0.953
+  energía + posición                Random 0.929  Gradie 0.936  SVM (R 0.961
+  energía + posición + RX           Random 0.926  Gradie 0.929  SVM (R 0.956
+  energía + RX + detector           Random 0.930  Gradie 0.923  SVM (R 0.951
+  energía + RX                      Random 0.927  Gradie 0.922  SVM (R 0.951
+  energía + detector                Random 0.920  Gradie 0.914  SVM (R 0.957
+  posición + RX + detector          Random 0.917  Gradie 0.939  SVM (R 0.920
+  energía                           Random 0.923  Gradie 0.910  SVM (R 0.940
+  posición + detector               Random 0.909  Gradie 0.930  SVM (R 0.906
+  posición + RX                     Random 0.897  Gradie 0.913  SVM (R 0.918
+  detector                          Random 0.914  Gradie 0.902  SVM (R 0.899
+  RX + detector                     Random 0.895  Gradie 0.908  SVM (R 0.897
+  posición                          Random 0.803  Gradie 0.801  SVM (R 0.726
+  RX                                Random 0.738  Gradie 0.754  SVM (R 0.773
+
+SELECCIÓN HACIA DELANTE (solo las 8 del CIR):
+  Random Forest: energia_cerca_db 0.927 → tap_pico_residuo_m 0.941 → energia_lejos_db 0.948 → tap_fuerte_m 0.949 → coherencia_RX 0.950 → ratio_potencia_RX_db 0.948 → pico_residuo_db 0.941 → fase_RX 0.926
+     mejor 0.950 con 5; recomendado (≤0,5 puntos del mejor): energia_cerca_db, tap_pico_residuo_m, energia_lejos_db → 0.948, falsos INSIDE 0.048, no detectados 0.055, DENTRO 0.937
+     frente a las 8 del CIR: +0.022, mejor en 18/30 tests, peor en 12
+  Gradient Boosting: energia_cerca_db 0.961 → tap_fuerte_m 0.952 → tap_pico_residuo_m 0.952 → energia_lejos_db 0.951 → ratio_potencia_RX_db 0.953 → coherencia_RX 0.954 → pico_residuo_db 0.947 → fase_RX 0.929
+     mejor 0.961 con 1; recomendado (≤0,5 puntos del mejor): energia_cerca_db → 0.961, falsos INSIDE 0.029, no detectados 0.049, DENTRO 0.954
+     frente a las 8 del CIR: +0.032, mejor en 26/30 tests, peor en 4
+  SVM (RBF): energia_cerca_db 0.959 → tap_pico_residuo_m 0.965 → pico_residuo_db 0.960 → tap_fuerte_m 0.960 → energia_lejos_db 0.961 → coherencia_RX 0.961 → ratio_potencia_RX_db 0.965 → fase_RX 0.956
+     mejor 0.965 con 7; recomendado (≤0,5 puntos del mejor): energia_cerca_db, tap_pico_residuo_m → 0.965, falsos INSIDE 0.032, no detectados 0.039, DENTRO 0.946
+     frente a las 8 del CIR: +0.009, mejor en 16/30 tests, peor en 13
+
+SELECCIÓN HACIA DELANTE (las 14):
+  Random Forest: energia_cerca_db 0.927 → score_medio 0.950 → tap_pico_residuo_m 0.958 → detector_presente 0.956 → ratio_potencia_RX_db 0.958 → pendiente_m_s 0.960 → coherencia_RX 0.962 → tap_fuerte_m 0.961 → dist_std_m 0.957 → score_max 0.955 → energia_lejos_db 0.953 → dist_detector_m 0.953 → fase_RX 0.945 → pico_residuo_db 0.943
+     mejor 0.962 con 7; recomendado (≤0,5 puntos del mejor): energia_cerca_db, score_medio, tap_pico_residuo_m → 0.958, falsos INSIDE 0.030, no detectados 0.054, DENTRO 0.954
+     frente a las 8 del CIR: +0.032, mejor en 22/30 tests, peor en 8
+  Gradient Boosting: energia_cerca_db 0.961 → detector_presente 0.961 → tap_pico_residuo_m 0.950 → score_medio 0.957 → coherencia_RX 0.959 → pendiente_m_s 0.961 → dist_std_m 0.961 → score_max 0.961 → tap_fuerte_m 0.960 → ratio_potencia_RX_db 0.960 → dist_detector_m 0.959 → energia_lejos_db 0.956 → fase_RX 0.950 → pico_residuo_db 0.939
+     mejor 0.961 con 7; recomendado (≤0,5 puntos del mejor): energia_cerca_db → 0.961, falsos INSIDE 0.029, no detectados 0.049, DENTRO 0.954
+     frente a las 8 del CIR: +0.032, mejor en 26/30 tests, peor en 4
+  SVM (RBF): energia_cerca_db 0.959 → tap_pico_residuo_m 0.965 → score_max 0.967 → detector_presente 0.968 → score_medio 0.966 → dist_detector_m 0.966 → tap_fuerte_m 0.965 → energia_lejos_db 0.961 → coherencia_RX 0.959 → ratio_potencia_RX_db 0.963 → pico_residuo_db 0.965 → pendiente_m_s 0.961 → dist_std_m 0.958 → fase_RX 0.953
+     mejor 0.968 con 4; recomendado (≤0,5 puntos del mejor): energia_cerca_db, tap_pico_residuo_m → 0.965, falsos INSIDE 0.032, no detectados 0.039, DENTRO 0.946
+     frente a las 8 del CIR: +0.009, mejor en 16/30 tests, peor en 13
+
+462 combinaciones modelo×subconjunto, 13860 entrenamientos, 10.7 min
