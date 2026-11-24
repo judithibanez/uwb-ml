@@ -88,4 +88,10 @@ if __name__ == "__main__":
     if a.source == "csv" and not (a.model and a.csv):
         p.error("--source csv necesita --model y --csv")
     ARGS.update(source=a.source, model=a.model, csv=a.csv, session=a.session)
-    uvicorn.run(app, host=a.host, port=a.port)
+    server = uvicorn.Server(uvicorn.Config(app, host=a.host, port=a.port))
+    if sys.platform == "win32":
+        # El loop Proactor lanza ConnectionResetError al cerrar sockets; Selector no.
+        with asyncio.Runner(loop_factory=asyncio.SelectorEventLoop) as runner:
+            runner.run(server.serve())
+    else:
+        asyncio.run(server.serve())
