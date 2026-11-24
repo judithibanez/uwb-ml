@@ -1,0 +1,95 @@
+{
+  "name": "rf",
+  "title": "Random Forest",
+  "data": "data/synthetic",
+  "group": "session",
+  "test_size": 0.2,
+  "seed": 0,
+  "tuned": false,
+  "n_windows": 750,
+  "n_train_windows": 625,
+  "n_test_windows": 125,
+  "train_session": [
+    "room0_dentro_andando_0",
+    "room0_dentro_andando_1",
+    "room0_dentro_andando_2",
+    "room0_dentro_andando_3",
+    "room0_dentro_andando_5",
+    "room0_dentro_quieto_0",
+    "room0_dentro_quieto_1",
+    "room0_dentro_quieto_2",
+    "room0_dentro_quieto_4",
+    "room0_dentro_quieto_5",
+    "room0_fuera_andando_0",
+    "room0_fuera_andando_1",
+    "room0_fuera_andando_2",
+    "room0_fuera_andando_3",
+    "room0_fuera_andando_4",
+    "room0_fuera_quieto_0",
+    "room0_fuera_quieto_1",
+    "room0_fuera_quieto_2",
+    "room0_fuera_quieto_4",
+    "room0_fuera_quieto_5",
+    "room0_vacia_0",
+    "room0_vacia_1",
+    "room0_vacia_2",
+    "room0_vacia_3",
+    "room0_vacia_4"
+  ],
+  "test_session": [
+    "room0_dentro_andando_4",
+    "room0_dentro_quieto_3",
+    "room0_fuera_andando_5",
+    "room0_fuera_quieto_3",
+    "room0_vacia_5"
+  ],
+  "n_sessions": 30,
+  "n_rooms": 1,
+  "use_depth": false,
+  "windows_per_class": {
+    "outside": 450,
+    "inside": 300
+  },
+  "test_windows_per_class": {
+    "outside": 75,
+    "inside": 50
+  },
+  "accuracy": 0.912,
+  "balanced_accuracy": 0.89,
+  "precision_inside": 1.0,
+  "recall_inside": 0.78,
+  "f1_inside": 0.8764,
+  "false_alarm_rate": 0.0,
+  "miss_rate": 0.22,
+  "roc_auc": 0.9909,
+  "by_scenario": {
+    "dentro/still": 0.56,
+    "dentro/walking": 1.0,
+    "fuera/still": 1.0,
+    "fuera/walking": 1.0,
+    "vacia/none": 1.0
+  },
+  "by_room": {
+    "sala": 0.912
+  },
+  "confusion_matrix": {
+    "labels": [
+      "inside",
+      "outside"
+    ],
+    "values": [
+      [
+        39,
+        11
+      ],
+      [
+        0,
+        75
+      ]
+    ]
+  },
+  "best_params": null,
+  "fit_seconds": 0.2,
+  "ms_per_window": 0.2,
+  "created": "2026-10-29 12:01:10"
+}

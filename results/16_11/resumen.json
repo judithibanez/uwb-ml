@@ -1,0 +1,154 @@
+{
+  "data": "data/real/dataset_total_16_11.csv",
+  "hash": "fa906db8510d",
+  "note": "primer dataset: 33 sesiones (A, B, C, D06)",
+  "created": "2026-11-19 19:57:50",
+  "protocol": {
+    "folds": 5,
+    "repeats": 6,
+    "seed": 0,
+    "group": "session",
+    "stratified_by": "etiqueta original"
+  },
+  "n_windows": 4422,
+  "sessions": [
+    "dataset_A01",
+    "dataset_A02",
+    "dataset_B01",
+    "dataset_B01_2",
+    "dataset_B02",
+    "dataset_B03",
+    "dataset_B04",
+    "dataset_B05",
+    "dataset_B05_2",
+    "dataset_B07_dreta",
+    "dataset_B07_izq",
+    "dataset_B08_dreta",
+    "dataset_B08_izq",
+    "dataset_B09",
+    "dataset_B11",
+    "dataset_B12",
+    "dataset_B13",
+    "dataset_B14",
+    "dataset_B15",
+    "dataset_B16",
+    "dataset_B17",
+    "dataset_B18",
+    "dataset_B20",
+    "dataset_C01",
+    "dataset_C02",
+    "dataset_C03",
+    "dataset_C05",
+    "dataset_C06",
+    "dataset_C07",
+    "dataset_C08",
+    "dataset_C11",
+    "dataset_C13",
+    "dataset_D06"
+  ],
+  "features": [
+    "energia_cerca_db",
+    "energia_lejos_db",
+    "pico_residuo_db",
+    "tap_pico_residuo_m",
+    "tap_fuerte_m",
+    "coherencia_RX",
+    "ratio_potencia_RX_db",
+    "fase_sin",
+    "fase_cos"
+  ],
+  "with_detector": false,
+  "windows_per_class": {
+    "outside": 2599,
+    "inside": 1823
+  },
+  "models": {
+    "rf": {
+      "title": "Random Forest",
+      "mean": {
+        "accuracy": 0.9449,
+        "balanced_accuracy": 0.9433,
+        "precision_inside": 0.9294,
+        "recall_inside": 0.9263,
+        "f1_inside": 0.9255,
+        "roc_auc": 0.9851,
+        "false_alarm_rate": 0.0398,
+        "miss_rate": 0.0737
+      },
+      "std": {
+        "accuracy": 0.032,
+        "balanced_accuracy": 0.0358,
+        "precision_inside": 0.0659,
+        "recall_inside": 0.0655,
+        "f1_inside": 0.0474,
+        "roc_auc": 0.0097,
+        "false_alarm_rate": 0.0316,
+        "miss_rate": 0.0655
+      },
+      "inside_detected_at_1pct_false_inside": 0.8486,
+      "by_scenario": {
+        "dentro": 0.9576,
+        "fuera_no_zona_o_nadie": 0.942,
+        "fuera_zona": 0.9263
+      }
+    },
+    "gb": {
+      "title": "Gradient Boosting",
+      "mean": {
+        "accuracy": 0.9454,
+        "balanced_accuracy": 0.9451,
+        "precision_inside": 0.9158,
+        "recall_inside": 0.9369,
+        "f1_inside": 0.9229,
+        "roc_auc": 0.9835,
+        "false_alarm_rate": 0.0467,
+        "miss_rate": 0.0631
+      },
+      "std": {
+        "accuracy": 0.036,
+        "balanced_accuracy": 0.0418,
+        "precision_inside": 0.0927,
+        "recall_inside": 0.0686,
+        "f1_inside": 0.0646,
+        "roc_auc": 0.0157,
+        "false_alarm_rate": 0.0377,
+        "miss_rate": 0.0686
+      },
+      "inside_detected_at_1pct_false_inside": 0.8609,
+      "by_scenario": {
+        "dentro": 0.9558,
+        "fuera_no_zona_o_nadie": 0.9385,
+        "fuera_zona": 0.9369
+      }
+    },
+    "svm": {
+      "title": "SVM (RBF)",
+      "mean": {
+        "accuracy": 0.9623,
+        "balanced_accuracy": 0.9608,
+        "precision_inside": 0.9538,
+        "recall_inside": 0.9498,
+        "f1_inside": 0.9502,
+        "roc_auc": 0.9895,
+        "false_alarm_rate": 0.0282,
+        "miss_rate": 0.0502
+      },
+      "std": {
+        "accuracy": 0.02,
+        "balanced_accuracy": 0.0188,
+        "precision_inside": 0.0549,
+        "recall_inside": 0.037,
+        "f1_inside": 0.0282,
+        "roc_auc": 0.0084,
+        "false_alarm_rate": 0.0327,
+        "miss_rate": 0.037
+      },
+      "inside_detected_at_1pct_false_inside": 0.8569,
+      "by_scenario": {
+        "dentro": 0.971,
+        "fuera_no_zona_o_nadie": 0.9451,
+        "fuera_zona": 0.9498
+      }
+    }
+  }
+}

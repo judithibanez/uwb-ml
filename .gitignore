@@ -1,10 +1,8 @@
 .venv/
 __pycache__/
 data/
-results/
 *.png
 .DS_Store
-results_synthetic/
 *.zip
 *.joblib
 placa/UWB_proyecto_v4/grabaciones/
@@ -15,3 +13,11 @@ placa/UWB_proyecto_v4/codigo_radar/dataset_*/
 *.bin
 *.npz
 *.npy
+claude/
+.claude/
+
+# Resultados: se suben (incluidos png y modelos dentro de results*)
+!results/**/*.png
+!results/**/*.joblib
+!results_synthetic/**/*.png
+!results_synthetic/**/*.joblib

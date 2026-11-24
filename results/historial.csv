@@ -1,0 +1,4 @@
+resultados,fecha,dataset,hash,sesiones,ventanas,detector,modelo,exactitud_equilibrada,falsos_inside,inside_no_detectados,inside_detectados_1pct,nota
+results/16_11,2026-11-19 19:57,data/real/dataset_total_16_11.csv,fa906db8510d,33,4422,False,Random Forest,0.9433,0.0398,0.0737,0.8486,"primer dataset: 33 sesiones (A, B, C, D06)"
+results/16_11,2026-11-19 19:57,data/real/dataset_total_16_11.csv,fa906db8510d,33,4422,False,Gradient Boosting,0.9451,0.0467,0.0631,0.8609,"primer dataset: 33 sesiones (A, B, C, D06)"
+results/16_11,2026-11-19 19:57,data/real/dataset_total_16_11.csv,fa906db8510d,33,4422,False,SVM (RBF),0.9608,0.0282,0.0502,0.8569,"primer dataset: 33 sesiones (A, B, C, D06)"
