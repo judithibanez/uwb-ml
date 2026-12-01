@@ -15,9 +15,33 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from uwb.position import load_calibration, phase_to_aoa      # noqa: E402
 from uwb.realtime import PresenceDetector       # noqa: E402
 
 POLL_S = 0.02
+ALPHA = 0.1             # suavizado exponencial por trama (20 Hz): ~0,5 s de constante de tiempo
+BLIND_MARGIN_CM = 10    # el detector se queda en ~46-50 cm cuando sigue el residuo del radar
+MAX_GAP_S = 1.0         # sin medida durante este tiempo: se olvida la posicion y se reengancha sin arrastre
+
+
+class Smoother:
+    """Suaviza (distancia, angulo) entre tramas; None si no hay medida."""
+
+    def __init__(self):
+        self.d = self.a = self.t = None
+
+    def update(self, d, a, now):
+        if d is None or a is None:
+            if self.t is not None and now - self.t > MAX_GAP_S:
+                self.d = self.a = self.t = None
+            return (None if d is None else d), (None if a is None else a)
+        if self.d is None or now - self.t > MAX_GAP_S:
+            self.d, self.a = d, a
+        else:
+            self.d += ALPHA * (d - self.d)
+            self.a += ALPHA * (a - self.a)
+        self.t = now
+        return self.d, self.a
 
 
 def _num(v):
@@ -40,6 +64,8 @@ def _float(s):
 
 async def events(cfg, path, model_path, rate_hz=20.0):
     detector = PresenceDetector(model_path, frame_rate=rate_hz)
+    calib, smooth = load_calibration(), Smoother()
+    blind_cm = cfg["blind_zone_m"] * 100 + BLIND_MARGIN_CM
     current, fh, cols = None, None, None
     first = True
     label, p = "warming_up", None
@@ -52,6 +78,7 @@ async def events(cfg, path, model_path, rate_hz=20.0):
             fh = open(current, "r", encoding="utf-8") if current else None
             cols = None
             detector.reset()
+            smooth = Smoother()
             label, p = "warming_up", None
             if fh and first:                    # sesion ya en curso al arrancar: salta al "ahora"
                 cols = fh.readline().rstrip("\n").split(",")
@@ -76,7 +103,18 @@ async def events(cfg, path, model_path, rate_hz=20.0):
         res = detector.push(frame)
         if res is not None:
             label, p = res[0], _num(res[1])
-        d, a = _num(dist), _num(aoa)
+        pc_dist = _float(row.get("dist_pc_cm", ""))
+        pc_phase = _float(row.get("pdoa_raw_deg", ""))
+        pc_aoa = phase_to_aoa(pc_phase, calib) if np.isfinite(pc_phase) else None
+        if np.isfinite(pc_dist):                # posicion calculada en el PC con cada trama; si no, la ultima notificacion de la placa
+            dist = pc_dist
+            if pc_dist < blind_cm:              # pegado a la zona ciega: es el residuo del radar, no una persona; su fase siempre da ~0 grados
+                dist, pc_aoa = None, None
+        if pc_aoa is not None:
+            aoa = pc_aoa
+        elif dist is None or not np.isfinite(dist):
+            aoa = None
+        d, a = smooth.update(_num(dist), _num(aoa), time.time())
         unlock = bool(label == cfg["positive_label"] and d is not None and d <= cfg["unlock_radius_m"] * 100)
         yield {"t": time.time(), "label": label, "p_positive": p, "dist_cm": d, "aoa_deg": a,
                "board_present": row["presence"] == "1", "unlock": unlock, "source": "live"}

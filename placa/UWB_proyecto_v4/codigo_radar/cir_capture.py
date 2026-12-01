@@ -8,7 +8,7 @@ import numpy as np
 import config as cfg
 import state as st
 from clutter import feed_background, get_filter
-from presence_detect import push_frame
+from presence_detect import det, push_frame
 from util import output
 
 
@@ -60,10 +60,24 @@ def parse_cir_blocks(data):
     return blocks
 
 
-def append_live_row(clean_rx1, t):
+def _pc_position(clean):
+    """Distancia (cm) y fase cruda entre antenas (grados) de la persona que sigue el detector del PC; ("", "") si no hay."""
+    try:
+        if not det.present or det.track is None or clean is None or len(clean) < 2:
+            return "", ""
+        tap = int(round(det.track)) + cfg.SAMPLE_OFFSET
+        lo, hi = max(0, tap - 1), min(clean.shape[1], tap + 2)
+        z = np.sum(clean[0, lo:hi] * np.conj(clean[1, lo:hi]))
+        return "%.1f" % (det.track * cfg.METERS_PER_SAMPLE * 100), "%.1f" % np.degrees(np.angle(z))
+    except Exception:
+        return "", ""                                                    # nunca debe romper la captura
+
+
+def append_live_row(clean_rx1, t, clean_all=None):
     """Anade al vuelo una fila a live.csv (la lee la interfaz): CIR limpio de la antena 1 + ultima distancia/AoA.
 
     Columnas como ml_dataset.csv (rx1_i_<t>, rx1_q_<t>, tap 0 = 0 m). Se hace flush en cada fila.
+    Al final: dist_pc_cm y pdoa_raw_deg (posicion calculada en el PC con cada trama; ver uwb/position.py).
     """
     if not (cfg.is_cir_save and st.cir_dir):
         return
@@ -76,14 +90,15 @@ def append_live_row(clean_rx1, t):
     fresh = pl["t"] is not None and pl["present"]
     meta = "%.3f,%d,%s,%s" % (t, int(fresh), "%.0f" % pl["dist_cm"] if fresh else "",
                               "%.0f" % pl["aoa_deg"] if fresh else "")
+    pc_dist, pc_phase = _pc_position(clean_all)
     with open(path, "a") as f:
         if new:
             n = len(sig)
             f.write("time_epoch,presence,dist_cm,aoa_deg,"
                     + ",".join("rx1_i_%d" % k for k in range(n)) + ","
-                    + ",".join("rx1_q_%d" % k for k in range(n)) + "\n")
+                    + ",".join("rx1_q_%d" % k for k in range(n)) + ",dist_pc_cm,pdoa_raw_deg\n")
         f.write(meta + "," + ",".join("%d" % v for v in sig.real) + ","
-                + ",".join("%d" % v for v in sig.imag) + "\n")
+                + ",".join("%d" % v for v in sig.imag) + "," + pc_dist + "," + pc_phase + "\n")
 
 
 def handle_cir_fragment(uci_hdr, uci_payload):
@@ -129,7 +144,7 @@ def handle_cir_fragment(uci_hdr, uci_payload):
                     st.win_clean.clear()
                 if ready_before:
                     push_frame(clean, filt, len(st.cir_all) - 1, st.cir_times[-1])
-                    append_live_row(clean[0], st.cir_times[-1])
+                    append_live_row(clean[0], st.cir_times[-1], clean)
                 if ready_before and (not st.avg_state["frozen"]) and len(st.win_clean) < cfg.AVG_WINDOW:
                     st.win_raw.append(cur)
                     st.win_clean.append(clean)

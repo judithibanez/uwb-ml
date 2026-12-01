@@ -78,7 +78,8 @@ Abre <http://127.0.0.1:8000>.
 - Durante los primeros ~6 s se muestra `warming_up`.
 - Después aparece la clase (`inside` u `outside`) junto con su probabilidad.
 - La distancia y el ángulo solo se muestran con `Presence Detected`; sin presencia aparece "Sin medida".
-- El punto del radar aparece cuando la placa detecta a alguien y no se mueve hasta que cambie su estado.
+- El punto del radar se calcula en el PC con cada trama (distancia del detector de presencia y ángulo por la fase entre antenas, `uwb\position.py`) y se mueve de forma continua. Si `live.csv` no trae esas columnas (captura antigua), usa la última notificación de la placa y se queda quieto entre notificaciones.
+- El ángulo del PC necesita calibración. Graba unos minutos con alguien moviéndose y ejecuta `python -m uwb.calibrate_pdoa placa\UWB_proyecto_v4\codigo_radar\cir_AAMMDD_HHMMSS\live.csv`. Guarda `uwb\pdoa_calibration.json`; reinicia el servidor.
 
 ---
 

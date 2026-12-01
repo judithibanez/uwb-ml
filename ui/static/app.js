@@ -7,6 +7,9 @@ let cfg = null;
 let last = null;
 let lastRx = 0;
 let trail = [];
+let disp = null;
+let lastFrame = performance.now();
+const SMOOTH_TAU_S = 0.3;
 const history = [];
 
 function geom() {
@@ -58,15 +61,24 @@ function drawGrid(g) {
 
 function drawTarget(g) {
   const fresh = last && (Date.now() - lastRx) / 1000 < cfg.stale_after_s;
-  if (!fresh || last.dist_cm == null || last.aoa_deg == null) return;
+  if (!fresh || last.dist_cm == null || last.aoa_deg == null) { disp = null; return; }
   const d = last.dist_cm / 100;
-  if (d > cfg.max_range_m) return;
+  if (d > cfg.max_range_m) { disp = null; return; }
   const out = last.aoa_deg < cfg.angle_min_deg || last.aoa_deg > cfg.angle_max_deg;
   const ang = Math.max(cfg.angle_min_deg, Math.min(cfg.angle_max_deg, last.aoa_deg));
-  const [x, y] = pt(g, d, ang);
+  const target = pt(g, d, ang);
 
-  trail.push([x, y]);
-  if (trail.length > 40) trail.shift();
+  // El punto se acerca a la posicion recibida en cada fotograma en vez de saltar entre mensajes
+  const now = performance.now();
+  const dt = Math.min(0.1, (now - lastFrame) / 1000);
+  lastFrame = now;
+  if (!disp || Math.hypot(target[0] - disp[0], target[1] - disp[1]) > 2 * g.s) disp = target;
+  else {
+    const k = 1 - Math.exp(-dt / SMOOTH_TAU_S);
+    disp = [disp[0] + (target[0] - disp[0]) * k, disp[1] + (target[1] - disp[1]) * k];
+  }
+  const [x, y] = disp;
+
   trail.forEach(([tx, ty], i) => {
     ctx.fillStyle = "rgba(120,180,255," + (i / trail.length) * 0.35 + ")";
     ctx.beginPath(); ctx.arc(tx, ty, 3, 0, 2 * Math.PI); ctx.fill();
@@ -96,6 +108,12 @@ function fmt(v, unit, digits = 0) {
 
 function update(ev) {
   last = ev; lastRx = Date.now();
+  if (ev.dist_cm != null && ev.aoa_deg != null && ev.dist_cm / 100 <= cfg.max_range_m) {
+    const a = Math.max(cfg.angle_min_deg, Math.min(cfg.angle_max_deg, ev.aoa_deg));
+    const p = pt(geom(), ev.dist_cm / 100, a);
+    const q = trail[trail.length - 1];
+    if (!q || q[0] !== p[0] || q[1] !== p[1]) { trail.push(p); if (trail.length > 40) trail.shift(); }
+  }
   const open = !!ev.unlock;
   $("door").textContent = open ? "PUERTA ABIERTA" : "PUERTA CERRADA";
   $("door").className = open ? "open" : "closed";
