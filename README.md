@@ -199,6 +199,8 @@ El modelo INSIDE / OUTSIDE funciona en directo con la placa. Se usa el Random Fo
 
 ### En el PC con la placa (Windows)
 
+Paso a paso, con todos los comandos y las pruebas que hay que hacer: [GUIA_TIEMPO_REAL.md](GUIA_TIEMPO_REAL.md).
+
 Instalación, una sola vez, en una terminal en la carpeta del proyecto. Hace falta Python 3.9 o más nuevo.
 
 ```bat
