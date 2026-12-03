@@ -5,6 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 
 # Paleta categórica en orden fijo: cada modelo conserva siempre su color
 SERIES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948"]
@@ -271,5 +272,105 @@ def cv_sessions(preds, out, subtitle):
     import textwrap
     fig.text(0.01, 0.005, textwrap.fill(subtitle, 110), fontsize=7.5, color=TEXT_2, va="bottom")
     fig.tight_layout(rect=(0, 0.035, 1, 1))
+    fig.savefig(out, dpi=130)
+    plt.close(fig)
+
+
+def test_summary(summary, by_scenario, out, subtitle):
+    """Resumen del test final: cada modelo en el test (punto lleno) frente a su validación cruzada
+    (punto hueco y media ± desviación), y el acierto por situación en el test.
+
+    summary: una fila por modelo, con las columnas de resumen.csv de test_final.py y 'clave' (rf, gb, svm).
+    by_scenario: situaciones en filas, una columna por modelo en el mismo orden que summary.
+    """
+    rows = summary.reset_index(drop=True)
+    n = len(rows)
+    variants = list(dict.fromkeys(rows["variante"]))
+    # Hueco entre las dos variantes (sin detector / con detector)
+    ypos = np.array([i + 0.7 * variants.index(v) for i, v in enumerate(rows["variante"])])
+    labels = [_short(t).replace("\n", " ") for t in rows["modelo"]]
+
+    panels = [
+        ("exactitud_equilibrada", "cv_exactitud_equilibrada", "Exactitud equilibrada",
+         "media del acierto de las dos clases\nmás es mejor"),
+        ("falsos_inside", "cv_falsos_inside", "Falsos INSIDE",
+         "dice INSIDE y era OUTSIDE\nmenos es mejor"),
+        ("inside_no_detectados", "cv_inside_no_detectados", "INSIDE no detectados",
+         "era INSIDE y dice OUTSIDE\nmenos es mejor"),
+        ("inside_detectados_1pct", "cv_inside_detectados_1pct", "INSIDE detectados",
+         "si se ajusta el umbral a un 1 % de falsos INSIDE\nmás es mejor"),
+    ]
+
+    fig = plt.figure(figsize=(16, 9.6))
+    grid = fig.add_gridspec(2, 4, height_ratios=[1, 0.72], hspace=0.55, wspace=0.42)
+    for k, (col, cv_col, title, sub) in enumerate(panels):
+        ax = fig.add_subplot(grid[0, k])
+        for i, row in rows.iterrows():
+            color, y = model_color(row["clave"]), ypos[i]
+            cv, sd = row.get(cv_col, np.nan), row.get(cv_col + "_desv", np.nan)
+            if pd.notna(cv) and pd.notna(sd):
+                ax.plot([max(cv - sd, 0), min(cv + sd, 1)], [y + 0.17] * 2, color=color, linewidth=2,
+                        alpha=0.45, solid_capstyle="round")
+            if pd.notna(cv):
+                ax.scatter([cv], [y + 0.17], s=44, facecolors="white", edgecolors=color, linewidths=2, zorder=3)
+            ax.scatter([row[col]], [y - 0.17], s=60, color=color, edgecolors="white", linewidths=1.5, zorder=4)
+            ax.text(1.03, y - 0.17, f"{row[col]:.1%}", transform=ax.get_yaxis_transform(), va="center",
+                    fontsize=8.5, color=TEXT, fontweight="bold")
+        ax.set_ylim(ypos.max() + 0.6, -0.6)
+        ax.set_yticks(ypos, labels if k == 0 else [""] * n)
+        ax.tick_params(axis="y", length=0)
+        ax.spines["left"].set_visible(False)
+        _style_pct_axis(ax, "x")
+        lo, hi = ax.get_xlim()
+        if col in ("falsos_inside", "inside_no_detectados"):
+            ax.set_xlim(0, hi)
+        else:
+            ax.set_xlim(lo, min(hi, 1.0))
+        ax.set_title(title, fontsize=10.5, loc="left", pad=30, fontweight="bold")
+        ax.text(0, 1.015, sub, transform=ax.transAxes, fontsize=8.5, color=TEXT_2, va="bottom")
+        if k == 0:
+            for v in variants:
+                first = ypos[list(rows["variante"]).index(v)]
+                ax.text(-0.03, first - 0.5, v.upper(), transform=ax.get_yaxis_transform(), fontsize=8,
+                        color=TEXT_2, fontweight="bold", va="center", ha="right")
+
+    # Acierto por situación en el test: color = error (más oscuro, más error), número = acierto
+    ax = fig.add_subplot(grid[1, :3])
+    acc = by_scenario.reindex([s for s in SCENARIO_LABELS if s in by_scenario.index])
+    error = 1 - acc.to_numpy(float)
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("seq", SEQUENTIAL)
+    vmax = 0.2
+    ax.imshow(np.clip(error, 0, vmax), cmap=cmap, vmin=0, vmax=vmax, aspect="auto")
+    for i in range(error.shape[0]):
+        for j in range(error.shape[1]):
+            ax.text(j, i, f"{acc.iat[i, j]:.1%}", ha="center", va="center", fontsize=9,
+                    color="white" if error[i, j] > 0.1 else TEXT)
+    ax.set_xticks(range(n), [f"{l}\n{v}" for l, v in zip(labels, rows["variante"])], fontsize=8.5)
+    ax.xaxis.tick_top()
+    short = {"fuera_zona": "Fuera, a menos de 1,5 m\n(INSIDE)",
+             "fuera_no_zona_o_nadie": "Fuera, a más de 1,5 m\no nadie (OUTSIDE)",
+             "dentro": "Dentro de la habitación\n(OUTSIDE)"}
+    ax.set_yticks(range(len(acc)), [short.get(s, SCENARIO_LABELS.get(s, s)) for s in acc.index], fontsize=8.5)
+    ax.tick_params(which="both", length=0)
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+    ax.set_xticks(np.arange(-0.5, n), minor=True)
+    ax.set_yticks(np.arange(-0.5, len(acc)), minor=True)
+    ax.grid(which="minor", color="white", linewidth=2)
+    ax.set_title("Acierto por situación en el test (más oscuro = más error)", fontsize=9.5, loc="left", pad=34)
+
+    handles = [matplotlib.lines.Line2D([], [], marker="o", linestyle="", markersize=8, color=model_color(c),
+                                       label=_short(t).replace("\n", " "))
+               for c, t in dict(zip(rows["clave"], rows["modelo"])).items()]
+    handles += [
+        matplotlib.lines.Line2D([], [], marker="o", linestyle="", markersize=8, color=TEXT_2,
+                                label="test final (valor a la derecha)"),
+        matplotlib.lines.Line2D([], [], marker="o", linestyle="-", markersize=7, color=TEXT_2,
+                                markerfacecolor="white", markeredgewidth=2, alpha=0.8,
+                                label="validación cruzada: media ± desviación"),
+    ]
+    fig.legend(handles=handles, frameon=False, ncol=len(handles), loc="upper center", bbox_to_anchor=(0.5, 0.995))
+    fig.text(0.5, 0.95, subtitle, ha="center", fontsize=8.5, color=TEXT_2)
+    fig.subplots_adjust(top=0.85, bottom=0.03, left=0.1, right=0.955)
     fig.savefig(out, dpi=130)
     plt.close(fig)

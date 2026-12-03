@@ -67,7 +67,7 @@ Con el dataset definitivo, la tabla de la placa se parte por grabaciones en `dat
 .venv/bin/python test_final.py
 ```
 
-`test_final.py` carga los `model.joblib` de esas dos carpetas (entrenados con las 66 grabaciones), los prueba con las 28 del test y guarda en `results/test_final/` las mismas métricas que la validación cruzada, con la media de la validación cruzada al lado (`resumen.csv`), el acierto por grabación y por situación, las predicciones y las matrices de confusión. No entrena nada. Se para si alguna grabación del test se usó para entrenar.
+`test_final.py` carga los `model.joblib` de esas dos carpetas (entrenados con las 66 grabaciones), los prueba con las 28 del test y guarda en `results/test_final/` las mismas métricas que la validación cruzada, con la media y la desviación de la validación cruzada al lado (`resumen.csv`), una gráfica resumen (`resumen.png`), el acierto por grabación y por situación, las predicciones y las matrices de confusión. También escribe el resumen en la consola. No entrena nada. Se para si alguna grabación del test se usó para entrenar.
 
 El test se mira **una sola vez** y no sirve para elegir modelo, umbral ni columnas: eso se decide con la validación cruzada. Si después de mirarlo se cambia algo, su número deja de ser una prueba final.
 
@@ -91,6 +91,10 @@ Los resultados no hace falta guardarlos aparte: se regeneran a partir del datase
 | Test (`dataset_total_test.csv`) | 28 | 543 | 137 | 406 |
 
 Los modelos se entrenaron con el `.venv` de este proyecto (scikit-learn 1.6.1), con y sin las columnas del detector. Todos usan su umbral por defecto: no se ha ajustado nada con el test.
+
+La gráfica resumen (`results/test_final/resumen.png`, la genera `test_final.py`). Arriba, para cada modelo: el punto lleno es el test, y el punto hueco con su línea es la validación cruzada (media ± desviación). Abajo, el acierto de cada modelo en cada situación del test.
+
+![Resumen de resultados](results/test_final/resumen.png)
 
 ### Validación cruzada (66 grabaciones de desarrollo)
 
@@ -137,7 +141,7 @@ Acierto por situación en el test:
 
 ### Resultados anteriores
 
-Con el dataset del 16/11 (33 sesiones, 4.422 ventanas) la validación cruzada daba un 94–96 % de exactitud equilibrada. No se puede comparar directamente con el dataset definitivo, porque las grabaciones y las sesiones son otras. Sus resultados están en `results/old/16_11/` y en `results/historial.csv`.
+Con el dataset del 16/11 (33 sesiones, 4.422 ventanas) la validación cruzada daba un 94–96 % de exactitud equilibrada. No se puede comparar directamente con el dataset definitivo, porque las grabaciones y las sesiones son otras. Esos resultados ya no están en `results/`, pero se pueden recuperar en git, en el commit `2943ebc` (`results/old/16_11/`). El dataset sigue en `data/real/old/`.
 
 ## Qué guarda `cross_validate.py`
 
@@ -233,8 +237,7 @@ uwb ML/
 │   ├── total_desarrollo/                    validación cruzada y modelos finales, sin columnas del detector
 │   ├── total_desarrollo_detector/           lo mismo, con las columnas del detector
 │   ├── test_final/                          los 6 modelos probados con el test apartado
-│   ├── historial.csv                        una línea por modelo y ejecución
-│   └── old/                                 resultados antiguos (16/11, comprobaciones, modelos con sklearn 1.9.1)
+│   └── historial.csv                        una línea por modelo y ejecución
 ├── placa/UWB_proyecto_v4/                   lo del grupo de la placa (no se toca)
 │   ├── codigo_radar/                        su programa de captura y el detector de presencia
 │   ├── ml/                                  construir_dataset.py y su Random Forest

@@ -13,7 +13,9 @@ el modelo) y mide las mismas métricas que la validación cruzada.
     Si después de mirarlo se cambia algo, este número deja de ser una prueba final.
 
 Guarda en --out (por defecto results/test_final/):
-  resumen.csv            una fila por modelo: métricas del test y, al lado, la media de la validación cruzada
+  resumen.csv            una fila por modelo: métricas del test y, al lado, la media y la desviación de la
+                         validación cruzada
+  resumen.png            gráfica resumen: test frente a validación cruzada, y acierto por situación
   por_grabacion.csv      acierto de cada modelo en cada grabación del test
   por_situacion.csv      acierto por situación (fuera_zona, fuera_no_zona_o_nadie, dentro)
   predicciones.csv       cada ventana del test con la predicción y la probabilidad de cada modelo
@@ -45,6 +47,36 @@ def load_bundle(path):
         bundle = joblib.load(path)
     version = [str(w.message).split(".")[0] for w in caught if "version" in str(w.message).lower()]
     return bundle, sorted(set(version))
+
+
+def cv_note(folders):
+    """«66 grabaciones de desarrollo, 5 pliegues × 6 repeticiones», leído del resumen.json de cross_validate.py."""
+    for folder in map(Path, folders):
+        path = folder / "resumen.json"
+        if path.exists():
+            cv = json.loads(path.read_text())
+            protocol = cv.get("protocol", {})
+            return (f"{len(cv.get('sessions', []))} grabaciones de desarrollo, "
+                    f"{protocol.get('folds', '?')} pliegues × {protocol.get('repeats', '?')} repeticiones")
+    return "no encontrada"
+
+
+def print_summary(summary):
+    """Tabla en la consola: cada métrica del test con la de la validación cruzada al lado."""
+    def pct(v):
+        return "   —  " if pd.isna(v) else f"{v:6.1%}"
+
+    columns = [("exactitud_equilibrada", "Exactitud equilibrada"), ("falsos_inside", "Falsos INSIDE"),
+               ("inside_no_detectados", "INSIDE no detectados"), ("inside_detectados_1pct", "INSIDE con 1 % falsos")]
+    print("\nResumen (test | validación cruzada, media ± desviación):")
+    print(f"{'':<14}{'':<19}" + "".join(f"{label:<27}" for _, label in columns))
+    for _, row in summary.iterrows():
+        cells = []
+        for col, _ in columns:
+            cv, sd = row.get(f"cv_{col}", float("nan")), row.get(f"cv_{col}_desv", float("nan"))
+            cv_text = pct(cv) + ("" if pd.isna(sd) else f" ± {sd:4.1%}")
+            cells.append(f"{pct(row[col])} | {cv_text:<17}")
+        print(f"{row['variante']:<14}{row['modelo']:<19}" + "".join(f"{c:<27}" for c in cells))
 
 
 def main():
@@ -90,14 +122,17 @@ def main():
             key = f"{folder.name}/{name}"
             title = MODULES[name].TITLE
             variant = "con detector" if detector else "sin detector"
-            row = {"carpeta": str(folder), "variante": variant, "modelo": title,
+            row = {"carpeta": str(folder), "variante": variant, "clave": name, "modelo": title,
                    "exactitud_equilibrada": metrics["balanced_accuracy"],
                    "falsos_inside": metrics["false_alarm_rate"], "inside_no_detectados": metrics["miss_rate"],
                    "auc": metrics["roc_auc"], "inside_detectados_1pct": at_1}
             if cv and name in cv.get("models", {}):
-                mean = cv["models"][name]["mean"]
-                row.update({"cv_exactitud_equilibrada": mean["balanced_accuracy"],
-                            "cv_falsos_inside": mean["false_alarm_rate"], "cv_inside_no_detectados": mean["miss_rate"]})
+                mean, std = cv["models"][name]["mean"], cv["models"][name]["std"]
+                for short, key_ in [("exactitud_equilibrada", "balanced_accuracy"),
+                                    ("falsos_inside", "false_alarm_rate"), ("inside_no_detectados", "miss_rate")]:
+                    row[f"cv_{short}"] = mean[key_]
+                    row[f"cv_{short}_desv"] = std[key_]
+                row["cv_inside_detectados_1pct"] = cv["models"][name].get("inside_detected_at_1pct_false_inside")
             rows.append(row)
             by_session[key] = metrics["by_session"]
             by_scenario[key] = metrics["by_scenario"]
@@ -119,9 +154,15 @@ def main():
         raise SystemExit("No se ha encontrado ningún model.joblib en --models")
 
     any_table = next(iter(tables.values()))
-    pd.DataFrame(rows).to_csv(out / "resumen.csv", index=False)
+    summary = pd.DataFrame(rows)
+    scenarios = pd.DataFrame(by_scenario).rename_axis("situacion")
+    summary.to_csv(out / "resumen.csv", index=False)
     pd.DataFrame(by_session).rename_axis("sesion").to_csv(out / "por_grabacion.csv")
-    pd.DataFrame(by_scenario).rename_axis("situacion").to_csv(out / "por_situacion.csv")
+    scenarios.to_csv(out / "por_situacion.csv")
+    plots.test_summary(summary, scenarios, out / "resumen.png",
+                       f"Test final: {any_table['session'].nunique()} grabaciones apartadas, {len(any_table)} ventanas · "
+                       f"validación cruzada: {cv_note(args.models)} · umbral por defecto")
+    print_summary(summary)
     pd.concat(preds, ignore_index=True).to_csv(out / "predicciones.csv", index=False)
     (out / "resumen.json").write_text(json.dumps({
         "test": args.test, "hash": file_hash(args.test), "created": time.strftime("%Y-%m-%d %H:%M:%S"),

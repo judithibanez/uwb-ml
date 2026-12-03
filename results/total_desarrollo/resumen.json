@@ -1,8 +1,8 @@
 {
   "data": "data/real/dataset_total_desarrollo.csv",
   "hash": "c77a1e856fa8",
-  "note": "dataset definitivo de la placa (3/12), sin las 28 grabaciones del test; .venv de este proyecto (sklearn 1.6.1)",
-  "created": "2026-12-03 13:20:04",
+  "note": "ejecución final limpia",
+  "created": "2026-12-03 17:25:53",
   "protocol": {
     "folds": 5,
     "repeats": 6,
