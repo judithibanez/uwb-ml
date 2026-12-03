@@ -193,15 +193,64 @@ El grupo de la placa graba con su programa (`placa/UWB_proyecto_v4/codigo_radar/
 - La matriz de escenarios que se van a grabar está en `data/real/escenarios_MLxlsx.xlsx` (74 escenarios en bloques A–F).
 - Montaje: placa en la puerta mirando hacia fuera. **Si se mueve la placa o se cambia de puerta, hay que volver a grabar y entrenar.**
 
-## Tiempo real: estado
+## Tiempo real (`tiempo_real.py`)
 
-**Todavía no está listo para los modelos de la tabla de la placa.** `uwb/realtime.py` (`PresenceDetector`) solo sirve para los modelos entrenados con el CIR (ver el final), y rechaza a propósito los de la tabla. El `predecir.py` de la placa funciona sobre grabaciones ya hechas, no en directo.
+El modelo INSIDE / OUTSIDE funciona en directo con la placa. Se usa el Random Forest sin detector (`results/total_desarrollo/rf/model.joblib`). No se cambia ningún archivo de la placa.
 
-Falta:
+### En el PC con la placa (Windows)
 
-1. Un detector en directo que guarde los últimos 2 s del CIR sin fondo (las dos antenas) y el historial del detector, y cada 0,5 s calcule los rasgos con **la misma** función `rasgos_ventana()` de `construir_dataset.py`, los prepare como `uwb/board_table.py` (fase en seno y coseno, sin columnas del detector) y los pase al `model.joblib`.
-2. La lógica de decisión: abrir solo si la probabilidad supera el umbral durante varias ventanas seguidas, y no volver a abrir enseguida. El umbral se elige con la curva D de `comparacion.png`.
-3. Engancharlo a `main.py` de la placa, donde entra cada CIR limpio (`push_frame()`).
+Instalación, una sola vez, en una terminal en la carpeta del proyecto. Hace falta Python 3.9 o más nuevo.
+
+```bat
+py -m pip install -r requirements.txt
+```
+
+`requirements.txt` fija **scikit-learn 1.6.1**, la versión con la que se guardaron los modelos. Con otra versión, `tiempo_real.py` se para y avisa, porque el modelo podría dar resultados sin sentido sin decir nada.
+
+Para lanzarlo, con la placa conectada (cambiad `COM10` por su puerto):
+
+```bat
+py tiempo_real.py en-vivo COM10
+```
+
+- Arranca el `main.py` de la placa tal cual, con sus ventanas y sus teclas. Antes de empezar, con la zona vacía, pulsad `b` para capturar el fondo, como al grabar.
+- Lo que va detrás del puerto se le pasa a `main.py` (`label=...`, `noplot`…).
+- Abre además una ventana con **INSIDE / OUTSIDE** en grande y la probabilidad de los últimos 30 s.
+- En la consola escribe una línea cada vez que cambia el estado. Con `--todas`, escribe todas las decisiones.
+- Guarda una fila por decisión (rasgos, `p_inside` y estado) en `tiempo_real.csv`, dentro de la carpeta `cir_...` de la captura.
+
+| Opción | Qué hace |
+|---|---|
+| `--modelo` | otro `model.joblib` de `cross_validate.py`; tiene que ser **sin detector** |
+| `--umbral 0.6` | probabilidad a partir de la cual una ventana cuenta como INSIDE |
+| `--entrar 2`, `--salir 2` | ventanas seguidas por encima del umbral para pasar a INSIDE, y por debajo para volver a OUTSIDE |
+| `--sin-ventana` | no abre la ventana de INSIDE / OUTSIDE |
+| `--ver-cir` | deja que `main.py` escriba su línea `[CIR]` de cada imagen (por defecto se calla, para que se vean las decisiones) |
+
+### Cómo funciona
+
+- `main.py` guarda cada CIR limpio en una lista (`state.cir_clean_all`). Un hilo la va leyendo en orden, sin saltarse ninguna imagen.
+- **Cada 10 imágenes, calcula los rasgos de las últimas 40**, con la misma cuenta que `rasgos_ventana()` de la placa. El grupo de la placa construyó `dataset_total.csv` así: contando imágenes, no segundos. A 20 imágenes por segundo son 2 s cada 0,5 s. En las grabaciones a 13 imágenes por segundo, la ventana dura unos 3 s.
+- Los rasgos se preparan con la misma función que en el entrenamiento (`prepare_features()` de `uwb/board_table.py`): la fase en seno y coseno, y sin las columnas del detector. Así se calcula la probabilidad de INSIDE.
+- **Decisión:** pasa a INSIDE cuando la probabilidad supera 0,6 en 2 ventanas seguidas, y vuelve a OUTSIDE tras 2 ventanas por debajo. Se eligió con las predicciones de la validación cruzada, no con el test. Así salen un 1,1 % de ventanas en INSIDE falso, frente al 2,8 % de decidir con cada ventana suelta y umbral 0,5, y medio segundo de retraso típico. **Es provisional:** la tabla no tiene grabaciones de alguien entrando en la zona, que es justo lo que importa en directo.
+- Cada decisión tarda unos 8 ms, y entre decisiones hay 0,5 s.
+- Mientras se captura el fondo, las imágenes son ceros y no hay decisión: el estado es `SIN DATOS`.
+- Los modelos con las columnas del detector no se pueden usar en directo. En el dataset, esas columnas se reconstruyeron después de grabar, y en directo saldrían de otra forma.
+
+### Sin placa: con una grabación
+
+```bash
+.venv/bin/python tiempo_real.py grabacion data/real/dataset_B01_1
+.venv/bin/python tiempo_real.py grabacion todas
+```
+
+Pasa el `cir_clean_all.npy` de la grabación imagen a imagen por **el mismo código que en directo**. Guarda en `results/tiempo_real/` una fila por decisión (`<grabacion>.csv`) y un resumen (`resumen.csv`). Si la grabación está en `dataset_total.csv`, comprueba además que los rasgos salen iguales que en la tabla.
+
+- Con las 94 grabaciones, **1.807 de las 1.871 filas de la tabla salen exactas**. Las otras 64 difieren como si la ventana tuviera una imagen distinta: ~0,1 dB en las energías, y la fase cuando la coherencia entre antenas es muy baja.
+- Sirve para comprobar el código, **no para medir el modelo**. Las 66 grabaciones de desarrollo son las del entrenamiento del modelo final, y el test ya se mide con `test_final.py`. Tampoco hay que ajustar el umbral con estos resultados.
+- También se ha comprobado sin placa el modo en directo, con un hilo que va añadiendo imágenes como `main.py`: da exactamente las mismas decisiones que con la grabación.
+
+`uwb/realtime.py` y `demo_realtime.py` siguen siendo los del camino secundario, el del CIR (ver el final).
 
 ## Siguiente etapa: decidir si abrir
 
@@ -221,6 +270,7 @@ uwb ML/
 ├── train_rf.py, train_gb.py, train_svm.py   entrenar cada modelo
 ├── cross_validate.py                        validación cruzada de los tres modelos (el comando principal)
 ├── test_final.py                            prueba los modelos ya entrenados con el test apartado
+├── tiempo_real.py                           el modelo en directo con la placa, o con una grabación
 ├── train_all.py, compare.py                 pruebas rápidas: un reparto 80/20 o --loso
 ├── feature_study.py                         qué variables sirven más a cada modelo
 ├── open_study.py                            estudio de la decisión de abrir (siguiente etapa)
@@ -237,6 +287,7 @@ uwb ML/
 │   ├── total_desarrollo/                    validación cruzada y modelos finales, sin columnas del detector
 │   ├── total_desarrollo_detector/           lo mismo, con las columnas del detector
 │   ├── test_final/                          los 6 modelos probados con el test apartado
+│   ├── tiempo_real/                         decisiones de tiempo_real.py grabacion (una por grabación)
 │   └── historial.csv                        una línea por modelo y ejecución
 ├── placa/UWB_proyecto_v4/                   lo del grupo de la placa (no se toca)
 │   ├── codigo_radar/                        su programa de captura y el detector de presencia
@@ -257,6 +308,7 @@ uwb ML/
 | `training.py` | Entrenar y evaluar un modelo, métricas, reparto 80/20 y `--loso`; lo usan `cross_validate.py` y los `train_*.py` |
 | `plots.py` | Gráficas |
 | `dataset.py`, `preprocess.py`, `features.py` | Lectura del CIR y características por ventana (camino del CIR) |
+| `tiempo_real.py` | Tiempo real con los modelos de la tabla de la placa: rasgos, decisión y el hilo que lee de `main.py` |
 | `realtime.py` | `PresenceDetector` para los modelos del CIR |
 | `simulator.py` | Grabaciones sintéticas de CIR |
 

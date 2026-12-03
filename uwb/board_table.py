@@ -44,6 +44,22 @@ def read_board_table(path):
     return raw
 
 
+def prepare_features(features, with_detector=False, source="rasgos"):
+    """Rasgos de la placa tal como los ve el modelo. La usan el entrenamiento y el tiempo real (uwb/tiempo_real.py),
+    para que los dos preparen las columnas exactamente igual."""
+    features = features.copy()
+    if "dif_fase_RX_grados" in features:   # -179 y +179 grados son el mismo ángulo
+        phase = np.radians(features.pop("dif_fase_RX_grados"))
+        features["fase_sin"], features["fase_cos"] = np.sin(phase), np.cos(phase)
+    if not with_detector:
+        features = features.drop(columns=[c for c in DETECTOR_COLUMNS if c in features])
+    features = features.apply(pd.to_numeric, errors="coerce")
+    if features.isna().any().any():
+        bad = features.columns[features.isna().any()].tolist()
+        raise ValueError(f"{source}: hay celdas vacías o no numéricas en {bad}")
+    return features
+
+
 def build_board_table(path, with_detector=False):
     """Tabla con el mismo esquema que build_feature_table: rasgos + session, room, scenario, label…"""
     raw = read_board_table(path)
@@ -54,16 +70,7 @@ def build_board_table(path, with_detector=False):
     keep = ~labels.isin(BOARD_IGNORE)
     raw, labels = raw[keep].reset_index(drop=True), labels[keep].reset_index(drop=True)
 
-    features = raw.drop(columns=REQUIRED)
-    if "dif_fase_RX_grados" in features:   # -179 y +179 grados son el mismo ángulo
-        phase = np.radians(features.pop("dif_fase_RX_grados"))
-        features["fase_sin"], features["fase_cos"] = np.sin(phase), np.cos(phase)
-    if not with_detector:
-        features = features.drop(columns=[c for c in DETECTOR_COLUMNS if c in features])
-    features = features.apply(pd.to_numeric, errors="coerce")
-    if features.isna().any().any():
-        bad = features.columns[features.isna().any()].tolist()
-        raise ValueError(f"{path}: hay celdas vacías o no numéricas en {bad}")
+    features = prepare_features(raw.drop(columns=REQUIRED), with_detector, source=path)
 
     table = features.assign(
         session=raw["sesion"].astype(str),

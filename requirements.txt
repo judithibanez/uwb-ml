@@ -1,7 +1,11 @@
-numpy
+numpy>=2.0
 pandas
-scikit-learn
+# Los model.joblib se guardan con esta versión: con otra, el modelo puede dar resultados sin sentido sin avisar
+scikit-learn==1.6.1
 matplotlib
 joblib
 openpyxl
 pytest
+# Solo para tiempo_real.py en-vivo (el programa de la placa los usa para hablar con ella)
+pyserial
+pyzmq
