@@ -31,13 +31,13 @@ python3 -m venv .venv
 
 ## Entrenar y evaluar con los datos reales
 
-Los datos reales son la tabla que entrega el grupo de la placa (`data/real/dataset_total_DD_MM.csv`, ver «Datos»). El comando principal es uno solo:
+Los datos reales son la tabla que entrega el grupo de la placa (ver «Datos»). El dataset con el que se trabaja ahora es `data/real/dataset_total_desarrollo.csv`. El comando principal es uno solo:
 
 ```bash
-.venv/bin/python cross_validate.py --data data/real/dataset_total_16_11.csv --note "qué ha cambiado"
+.venv/bin/python cross_validate.py --data data/real/dataset_total_desarrollo.csv --out results/total_desarrollo --note "qué ha cambiado"
 ```
 
-Hace una **validación cruzada** de los tres modelos y guarda todo en `results/16_11/` (la fecha sale del nombre del dataset):
+Hace una **validación cruzada** de los tres modelos y guarda todo en la carpeta de `--out`. Sin `--out`, la carpeta es `results/DD_MM/` si el nombre del dataset lleva fecha, o `results/<nombre del dataset>/` si no la lleva:
 
 - **5 pliegues por sesiones enteras**: en cada pliegue se entrena con el 80 % de las sesiones y se prueba con el 20 % restante, que el modelo no ha visto. Las filas de una sesión se solapan (ventanas de 2 s cada 0,5 s), así que nunca se reparten filas sueltas.
 - Los pliegues están **estratificados** por la etiqueta original, para que cada test tenga sesiones de FUERA_ZONA, FUERA_NO_ZONA_O_NADIE y DENTRO.
@@ -59,7 +59,7 @@ Para pruebas rápidas siguen estando `train_all.py` (un solo reparto 80/20, con 
 
 ## Test final (`test_final.py`)
 
-Con el dataset definitivo, la tabla de la placa se parte por grabaciones en `data/real/dataset_total_desarrollo.csv` (66 grabaciones: con esto se valida y se entrena) y `data/real/dataset_total_test.csv` (28 grabaciones, una repetición de cada escenario, apartadas). El flujo completo, solo con este proyecto y su `.venv`:
+Con el dataset definitivo, la tabla de la placa se parte por grabaciones en `data/real/dataset_total_desarrollo.csv` (66 grabaciones: con esto se valida y se entrena) y `data/real/dataset_total_test.csv` (28 grabaciones apartadas: una repetición de 28 de los 32 escenarios; A04, B07_d, B08_i y B16_di no tienen ninguna en el test). Ninguna grabación está en los dos. Como el test tiene otras repeticiones de escenarios que también están en desarrollo, mide si el modelo acierta con **grabaciones nuevas de situaciones conocidas**, no con situaciones que no ha visto nunca. El flujo completo, solo con este proyecto y su `.venv`:
 
 ```bash
 .venv/bin/python cross_validate.py --data data/real/dataset_total_desarrollo.csv --out results/total_desarrollo
@@ -79,24 +79,65 @@ No se borra nada: cada versión del dataset tiene su carpeta de resultados al la
 2. Lanzad `cross_validate.py --data data/real/dataset_total_DD_MM.csv --note "..."`. En `--note`, una línea sobre qué ha cambiado (sesiones nuevas, etiquetas corregidas).
 3. Mirad `results/historial.csv`: una línea por modelo y dataset, con las métricas medias, el número de sesiones y un hash del archivo. Si se repite un dataset, sus líneas se sustituyen.
 4. Al añadir sesiones cambian los pliegues. Para ver si un cambio mejora de verdad, mirad también `sesiones.png` en las sesiones que estaban en las dos versiones.
-5. Guardad aparte un **test final**: sesiones grabadas otro día o con otras personas que no se usen para elegir modelo ni umbral. Solo sirven para el número final.
+5. Guardad aparte un **test final**: grabaciones que no se usen para elegir modelo ni umbral, y que solo sirvan para el número final. El del dataset definitivo ya está apartado (`dataset_total_test.csv`) y ya se ha mirado. Si llegan grabaciones de otro día o de otras personas, conviene apartar un test nuevo con ellas.
 
 Los resultados no hace falta guardarlos aparte: se regeneran a partir del dataset y el código.
 
-## Resultados actuales (dataset del 16/11)
+## Resultados actuales (dataset definitivo, 3/12)
 
-33 sesiones, 4.422 ventanas, sin columnas del detector. Validación cruzada de 5 pliegues × 6 repeticiones (media y desviación de los 30 tests):
-
-| | Exactitud equilibrada | Falsos INSIDE | INSIDE no detectados | INSIDE detectados con 1 % de falsos INSIDE |
+| | Grabaciones | Ventanas | INSIDE (`FUERA_ZONA`) | OUTSIDE |
 |---|---|---|---|---|
-| Random Forest | 94,3 % ± 3,6 | 4,0 % ± 3,2 | 7,4 % ± 6,6 | 85 % |
-| Gradient Boosting | 94,5 % ± 4,2 | 4,7 % ± 3,8 | 6,3 % ± 6,9 | 86 % |
-| SVM (RBF) | 96,1 % ± 1,9 | 2,8 % ± 3,3 | 5,0 % ± 3,7 | 86 % |
+| Desarrollo (`dataset_total_desarrollo.csv`) | 66 | 1.328 | 391 | 937 |
+| Test (`dataset_total_test.csv`) | 28 | 543 | 137 | 406 |
 
-- La SVM es la mejor en 17 de los 30 tests y la más estable (menos desviación). Con el umbral actual comete menos errores de los dos tipos.
-- Si se exige un 1 % de falsos INSIDE, los tres detectan casi lo mismo (85–86 %): la ventaja de la SVM está sobre todo en su umbral por defecto.
-- Las peores sesiones son `B08_dreta` (60° a la derecha: 46 % de error con RF, 15 % con SVM), `B13` y `B09` (peores con SVM, 28–29 %), `B04` y `D06`.
-- Con los datos de un solo día y una sola persona, la diferencia entre modelos todavía es pequeña frente a lo que varía de un test a otro.
+Los modelos se entrenaron con el `.venv` de este proyecto (scikit-learn 1.6.1), con y sin las columnas del detector. Todos usan su umbral por defecto: no se ha ajustado nada con el test.
+
+### Validación cruzada (66 grabaciones de desarrollo)
+
+5 pliegues × 6 repeticiones: media y desviación de los 30 tests (`results/total_desarrollo/` y `results/total_desarrollo_detector/`).
+
+| Columnas | Modelo | Exactitud equilibrada | Falsos INSIDE | INSIDE no detectados | INSIDE detectados con 1 % de falsos INSIDE |
+|---|---|---|---|---|---|
+| sin detector | Random Forest | 93,2 % ± 4,9 | 3,1 % ± 3,7 | 10,6 % ± 8,9 | 82,7 % |
+| sin detector | Gradient Boosting | 92,9 % ± 3,8 | 5,3 % ± 5,1 | 8,8 % ± 7,4 | 80,0 % |
+| sin detector | SVM (RBF) | 91,9 % ± 5,3 | 7,6 % ± 6,9 | 8,6 % ± 8,3 | 57,2 % |
+| con detector | Random Forest | 93,4 % ± 4,9 | 3,4 % ± 3,6 | 9,9 % ± 9,0 | 80,8 % |
+| con detector | Gradient Boosting | 93,8 % ± 3,5 | 4,0 % ± 3,7 | 8,3 % ± 7,3 | 81,1 % |
+| con detector | SVM (RBF) | 93,4 % ± 4,1 | 8,0 % ± 6,4 | 5,3 % ± 5,2 | 55,8 % |
+
+### Test final (28 grabaciones apartadas)
+
+Los `model.joblib` entrenados con las 66 grabaciones de desarrollo, probados una sola vez con el test (`results/test_final/`):
+
+| Columnas | Modelo | Exactitud equilibrada | Falsos INSIDE | INSIDE no detectados | AUC | INSIDE detectados con 1 % de falsos INSIDE | Exactitud equilibrada en validación cruzada |
+|---|---|---|---|---|---|---|---|
+| sin detector | Random Forest | 92,1 % | 0,5 % | 15,3 % | 0,987 | 86,1 % | 93,2 % |
+| sin detector | Gradient Boosting | 93,7 % | 0,2 % | 12,4 % | 0,981 | 91,2 % | 92,9 % |
+| sin detector | SVM (RBF) | 94,0 % | 5,4 % | 6,6 % | 0,977 | 75,2 % | 91,9 % |
+| con detector | Random Forest | 92,9 % | 1,0 % | 13,1 % | 0,992 | 86,9 % | 93,4 % |
+| con detector | Gradient Boosting | 93,1 % | 0,7 % | 13,1 % | 0,991 | 86,9 % | 93,8 % |
+| con detector | SVM (RBF) | 94,4 % | 6,2 % | 5,1 % | 0,983 | 62,8 % | 93,4 % |
+
+Acierto por situación en el test:
+
+| Situación | RF | GB | SVM | RF + detector | GB + detector | SVM + detector |
+|---|---|---|---|---|---|---|
+| `FUERA_ZONA` (INSIDE) | 84,7 % | 87,6 % | 93,4 % | 86,9 % | 86,9 % | 94,9 % |
+| `FUERA_NO_ZONA_O_NADIE` | 99,3 % | 100 % | 92,2 % | 98,6 % | 99,3 % | 90,1 % |
+| `DENTRO` | 99,6 % | 99,6 % | 95,9 % | 99,3 % | 99,3 % | 95,9 % |
+
+### Cómo leer estos resultados
+
+- **El test confirma la validación cruzada.** Ninguno de los 6 modelos cambia más de 2,1 puntos de exactitud equilibrada de uno a otro, así que no hay señal de sobreajuste.
+- **Hay dos tipos de modelo.** RF y GB casi nunca dan un INSIDE falso (como mucho un 1 % en el test), pero se les escapan entre un 12 % y un 15 % de las ventanas INSIDE. La SVM detecta más INSIDE (se le escapan un 5–7 %), pero da como INSIDE un 5–6 % de las que no lo son. Si lo más grave es un falso INSIDE, RF y GB son la opción más segura.
+- **La SVM separa peor las clases cuando se exige muy pocos falsos INSIDE.** Con un 1 % de falsos INSIDE detecta mucho menos (56–75 %) que RF y GB (80–91 %). Su ventaja está solo en su umbral por defecto.
+- **Las columnas del detector apenas cambian nada.** La diferencia es de menos de un punto en casi todas las métricas.
+- **Las grabaciones difíciles son las mismas en la validación cruzada y en el test:** `D07`, `D06` y `B10_1.70` (a 1,70 m, cerca del límite de 1,5 m). En el test también falla `B09_3`.
+- **Las cifras del test tienen bastante margen.** Son 28 grabaciones, y solo 9 son de `FUERA_ZONA`, así que una o dos grabaciones difíciles mueven bastante los porcentajes. Las diferencias de un punto entre modelos no permiten decir cuál es mejor.
+
+### Resultados anteriores
+
+Con el dataset del 16/11 (33 sesiones, 4.422 ventanas) la validación cruzada daba un 94–96 % de exactitud equilibrada. No se puede comparar directamente con el dataset definitivo, porque las grabaciones y las sesiones son otras. Sus resultados están en `results/old/16_11/` y en `results/historial.csv`.
 
 ## Qué guarda `cross_validate.py`
 
@@ -142,8 +183,10 @@ El grupo de la placa graba con su programa (`placa/UWB_proyecto_v4/codigo_radar/
 | `coherencia_RX`, `dif_fase_RX_grados`, `ratio_potencia_RX_db` | relación entre las dos antenas en ese tap (la fase se pasa a seno y coseno) |
 | `score_*`, `detector_presente`, `dist_detector_m`, `dist_std_m`, `pendiente_m_s` | salen del detector de presencia en directo: por defecto **no se usan** |
 
-- Las columnas del detector se quitan para que el modelo no copie la regla con la que se etiquetaron algunas sesiones. Las etiquetas por tramos de las sesiones que cambian de clase (B11–B18) todavía no las ha confirmado el grupo de la placa.
-- La matriz de escenarios que se van a grabar está en `data/real/escenarios_ML.xlsx` (74 escenarios en bloques A–F). El dataset del 16/11 cubre 29.
+- Las columnas del detector se quitan para que el modelo no copie la regla con la que se etiquetaron algunas sesiones.
+- El dataset definitivo (`data/real/dataset_total.csv`) tiene 94 grabaciones de 32 escenarios, contando por separado las variantes (`_d`/`_i`, distancias de B10). Se parte en desarrollo y test como se explica en «Test final».
+- No incluye 45 grabaciones cuyos tramos están pendientes de etiquetar (B11, B12, B14, B15, B17, B18, B21, B22 y D01–D04), listadas en `data/real/tramos_pendientes.csv`.
+- La matriz de escenarios que se van a grabar está en `data/real/escenarios_MLxlsx.xlsx` (74 escenarios en bloques A–F).
 - Montaje: placa en la puerta mirando hacia fuera. **Si se mueve la placa o se cambia de puerta, hay que volver a grabar y entrenar.**
 
 ## Tiempo real: estado
@@ -175,16 +218,23 @@ uwb ML/
 ├── cross_validate.py                        validación cruzada de los tres modelos (el comando principal)
 ├── test_final.py                            prueba los modelos ya entrenados con el test apartado
 ├── train_all.py, compare.py                 pruebas rápidas: un reparto 80/20 o --loso
+├── feature_study.py                         qué variables sirven más a cada modelo
+├── open_study.py                            estudio de la decisión de abrir (siguiente etapa)
 ├── xlsx_to_csv.py                           pasar el .xlsx de la placa a .csv
 ├── inspect_csv.py, plot_session.py          revisar una grabación de CIR
 ├── demo_realtime.py                         probar PresenceDetector con una grabación de CIR
 ├── generate_synthetic.py                    crear datos simulados de CIR
 ├── uwb/                                     el código del proyecto
 ├── data/
-│   ├── real/                                dataset_total_DD_MM.csv/.xlsx y escenarios_ML
+│   ├── real/                                dataset_total.csv (todo), _desarrollo.csv, _test.csv, escenarios; lo antiguo en old/
 │   ├── pruebas/                             grabaciones sin etiqueta, solo para revisar el código
 │   └── synthetic/                           datos simulados (se regeneran)
-├── results/                                 una carpeta por dataset, test_final/ e historial.csv (se regeneran); lo antiguo en old/
+├── results/
+│   ├── total_desarrollo/                    validación cruzada y modelos finales, sin columnas del detector
+│   ├── total_desarrollo_detector/           lo mismo, con las columnas del detector
+│   ├── test_final/                          los 6 modelos probados con el test apartado
+│   ├── historial.csv                        una línea por modelo y ejecución
+│   └── old/                                 resultados antiguos (16/11, comprobaciones, modelos con sklearn 1.9.1)
 ├── placa/UWB_proyecto_v4/                   lo del grupo de la placa (no se toca)
 │   ├── codigo_radar/                        su programa de captura y el detector de presencia
 │   ├── ml/                                  construir_dataset.py y su Random Forest
