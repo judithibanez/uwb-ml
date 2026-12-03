@@ -132,5 +132,8 @@ def run_live_plot(handler):
 
     fig.canvas.mpl_connect("key_press_event", on_key)
     ani = FuncAnimation(fig, update, interval=cfg.PLOT_INTERVAL_MS, cache_frame_data=False)
+    from radar_vivo import RadarVivo                            # ventana extra: radar con distancia y angulo (ver LEEME_radar.md)
+    radar = RadarVivo(st, det, handler)
+    radar.iniciar()
     plt.show()
     return ani

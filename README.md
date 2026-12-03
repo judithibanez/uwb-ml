@@ -57,6 +57,20 @@ Tarda alrededor de un minuto. No lancéis dos entrenamientos a la vez: Gradient 
 
 Para pruebas rápidas siguen estando `train_all.py` (un solo reparto 80/20, con `compare.py`) y `train_all.py --loso` (una sesión fuera cada vez). No sirven para elegir modelo.
 
+## Test final (`test_final.py`)
+
+Con el dataset definitivo, la tabla de la placa se parte por grabaciones en `data/real/dataset_total_desarrollo.csv` (66 grabaciones: con esto se valida y se entrena) y `data/real/dataset_total_test.csv` (28 grabaciones, una repetición de cada escenario, apartadas). El flujo completo, solo con este proyecto y su `.venv`:
+
+```bash
+.venv/bin/python cross_validate.py --data data/real/dataset_total_desarrollo.csv --out results/total_desarrollo
+.venv/bin/python cross_validate.py --data data/real/dataset_total_desarrollo.csv --with-detector --out results/total_desarrollo_detector
+.venv/bin/python test_final.py
+```
+
+`test_final.py` carga los `model.joblib` de esas dos carpetas (entrenados con las 66 grabaciones), los prueba con las 28 del test y guarda en `results/test_final/` las mismas métricas que la validación cruzada, con la media de la validación cruzada al lado (`resumen.csv`), el acierto por grabación y por situación, las predicciones y las matrices de confusión. No entrena nada. Se para si alguna grabación del test se usó para entrenar.
+
+El test se mira **una sola vez** y no sirve para elegir modelo, umbral ni columnas: eso se decide con la validación cruzada. Si después de mirarlo se cambia algo, su número deja de ser una prueba final.
+
 ## Cómo trabajar cuando llegan datos nuevos
 
 No se borra nada: cada versión del dataset tiene su carpeta de resultados al lado de las anteriores.
@@ -159,6 +173,7 @@ La lista completa de lo que falta está en la to-do list del proyecto: https://c
 uwb ML/
 ├── train_rf.py, train_gb.py, train_svm.py   entrenar cada modelo
 ├── cross_validate.py                        validación cruzada de los tres modelos (el comando principal)
+├── test_final.py                            prueba los modelos ya entrenados con el test apartado
 ├── train_all.py, compare.py                 pruebas rápidas: un reparto 80/20 o --loso
 ├── xlsx_to_csv.py                           pasar el .xlsx de la placa a .csv
 ├── inspect_csv.py, plot_session.py          revisar una grabación de CIR
@@ -169,7 +184,7 @@ uwb ML/
 │   ├── real/                                dataset_total_DD_MM.csv/.xlsx y escenarios_ML
 │   ├── pruebas/                             grabaciones sin etiqueta, solo para revisar el código
 │   └── synthetic/                           datos simulados (se regeneran)
-├── results/                                 una carpeta por dataset (DD_MM/) e historial.csv (se regeneran)
+├── results/                                 una carpeta por dataset, test_final/ e historial.csv (se regeneran); lo antiguo en old/
 ├── placa/UWB_proyecto_v4/                   lo del grupo de la placa (no se toca)
 │   ├── codigo_radar/                        su programa de captura y el detector de presencia
 │   ├── ml/                                  construir_dataset.py y su Random Forest

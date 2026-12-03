@@ -1,0 +1,4 @@
+situacion,total_desarrollo/rf,total_desarrollo/gb,total_desarrollo/svm,total_desarrollo_detector/rf,total_desarrollo_detector/gb,total_desarrollo_detector/svm
+dentro,0.9962,0.9962,0.9585,0.9925,0.9925,0.9585
+fuera_no_zona_o_nadie,0.9929,1.0,0.922,0.9858,0.9929,0.9007
+fuera_zona,0.8467,0.8759,0.9343,0.8686,0.8686,0.9489

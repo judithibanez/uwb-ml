@@ -1,0 +1,386 @@
+sesion,tipo,velocidad,factor,decision,abre
+dataset_B11,SI,real,1.0,R0 solo en la zona,True
+dataset_B11,SI,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B11,SI,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B11,SI,real,1.0,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B11,SI,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B11,SI,real,1.0,R5 zona + baja ≥1 m en 8 s,True
+dataset_B11,SI,real,1.0,"R6 R5 + llega a <0,8 m",True
+dataset_B11,SI,real,1.0,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B11,SI,real,1.0,Random Forest (trayectoria),True
+dataset_B11,SI,real,1.0,Gradient Boosting (trayectoria),True
+dataset_B11,SI,real,1.0,SVM (RBF) (trayectoria),True
+dataset_B11,SI,0.3,1.3,R0 solo en la zona,True
+dataset_B11,SI,0.3,1.3,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B11,SI,0.3,1.3,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B11,SI,0.3,1.3,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B11,SI,0.3,1.3,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B11,SI,0.3,1.3,R5 zona + baja ≥1 m en 8 s,True
+dataset_B11,SI,0.3,1.3,"R6 R5 + llega a <0,8 m",True
+dataset_B11,SI,0.3,1.3,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B11,SI,0.3,1.3,Random Forest (trayectoria),True
+dataset_B11,SI,0.3,1.3,Gradient Boosting (trayectoria),True
+dataset_B11,SI,0.3,1.3,SVM (RBF) (trayectoria),True
+dataset_B11,SI,0.6,2.7,R0 solo en la zona,True
+dataset_B11,SI,0.6,2.7,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B11,SI,0.6,2.7,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B11,SI,0.6,2.7,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B11,SI,0.6,2.7,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B11,SI,0.6,2.7,R5 zona + baja ≥1 m en 8 s,True
+dataset_B11,SI,0.6,2.7,"R6 R5 + llega a <0,8 m",True
+dataset_B11,SI,0.6,2.7,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B11,SI,0.6,2.7,Random Forest (trayectoria),True
+dataset_B11,SI,0.6,2.7,Gradient Boosting (trayectoria),True
+dataset_B11,SI,0.6,2.7,SVM (RBF) (trayectoria),True
+dataset_B11,SI,1.0,4.4,R0 solo en la zona,True
+dataset_B11,SI,1.0,4.4,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B11,SI,1.0,4.4,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B11,SI,1.0,4.4,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B11,SI,1.0,4.4,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B11,SI,1.0,4.4,R5 zona + baja ≥1 m en 8 s,True
+dataset_B11,SI,1.0,4.4,"R6 R5 + llega a <0,8 m",True
+dataset_B11,SI,1.0,4.4,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B11,SI,1.0,4.4,Random Forest (trayectoria),False
+dataset_B11,SI,1.0,4.4,Gradient Boosting (trayectoria),False
+dataset_B11,SI,1.0,4.4,SVM (RBF) (trayectoria),False
+dataset_B11,SI,1.3,5.8,R0 solo en la zona,True
+dataset_B11,SI,1.3,5.8,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B11,SI,1.3,5.8,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B11,SI,1.3,5.8,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B11,SI,1.3,5.8,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B11,SI,1.3,5.8,R5 zona + baja ≥1 m en 8 s,True
+dataset_B11,SI,1.3,5.8,"R6 R5 + llega a <0,8 m",True
+dataset_B11,SI,1.3,5.8,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B11,SI,1.3,5.8,Random Forest (trayectoria),False
+dataset_B11,SI,1.3,5.8,Gradient Boosting (trayectoria),False
+dataset_B11,SI,1.3,5.8,SVM (RBF) (trayectoria),False
+dataset_B12,SI,real,1.0,R0 solo en la zona,True
+dataset_B12,SI,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B12,SI,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B12,SI,real,1.0,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B12,SI,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B12,SI,real,1.0,R5 zona + baja ≥1 m en 8 s,True
+dataset_B12,SI,real,1.0,"R6 R5 + llega a <0,8 m",True
+dataset_B12,SI,real,1.0,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B12,SI,real,1.0,Random Forest (trayectoria),False
+dataset_B12,SI,real,1.0,Gradient Boosting (trayectoria),True
+dataset_B12,SI,real,1.0,SVM (RBF) (trayectoria),True
+dataset_B12,SI,0.3,1.4,R0 solo en la zona,True
+dataset_B12,SI,0.3,1.4,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B12,SI,0.3,1.4,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B12,SI,0.3,1.4,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B12,SI,0.3,1.4,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B12,SI,0.3,1.4,R5 zona + baja ≥1 m en 8 s,True
+dataset_B12,SI,0.3,1.4,"R6 R5 + llega a <0,8 m",True
+dataset_B12,SI,0.3,1.4,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B12,SI,0.3,1.4,Random Forest (trayectoria),True
+dataset_B12,SI,0.3,1.4,Gradient Boosting (trayectoria),True
+dataset_B12,SI,0.3,1.4,SVM (RBF) (trayectoria),True
+dataset_B12,SI,0.6,2.7,R0 solo en la zona,True
+dataset_B12,SI,0.6,2.7,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B12,SI,0.6,2.7,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B12,SI,0.6,2.7,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B12,SI,0.6,2.7,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B12,SI,0.6,2.7,R5 zona + baja ≥1 m en 8 s,True
+dataset_B12,SI,0.6,2.7,"R6 R5 + llega a <0,8 m",True
+dataset_B12,SI,0.6,2.7,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B12,SI,0.6,2.7,Random Forest (trayectoria),True
+dataset_B12,SI,0.6,2.7,Gradient Boosting (trayectoria),True
+dataset_B12,SI,0.6,2.7,SVM (RBF) (trayectoria),True
+dataset_B12,SI,1.0,4.6,R0 solo en la zona,True
+dataset_B12,SI,1.0,4.6,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B12,SI,1.0,4.6,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B12,SI,1.0,4.6,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B12,SI,1.0,4.6,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B12,SI,1.0,4.6,R5 zona + baja ≥1 m en 8 s,True
+dataset_B12,SI,1.0,4.6,"R6 R5 + llega a <0,8 m",True
+dataset_B12,SI,1.0,4.6,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B12,SI,1.0,4.6,Random Forest (trayectoria),False
+dataset_B12,SI,1.0,4.6,Gradient Boosting (trayectoria),True
+dataset_B12,SI,1.0,4.6,SVM (RBF) (trayectoria),False
+dataset_B12,SI,1.3,5.9,R0 solo en la zona,True
+dataset_B12,SI,1.3,5.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B12,SI,1.3,5.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B12,SI,1.3,5.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B12,SI,1.3,5.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B12,SI,1.3,5.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_B12,SI,1.3,5.9,"R6 R5 + llega a <0,8 m",True
+dataset_B12,SI,1.3,5.9,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B12,SI,1.3,5.9,Random Forest (trayectoria),False
+dataset_B12,SI,1.3,5.9,Gradient Boosting (trayectoria),False
+dataset_B12,SI,1.3,5.9,SVM (RBF) (trayectoria),False
+dataset_B18,SI,real,1.0,R0 solo en la zona,True
+dataset_B18,SI,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B18,SI,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B18,SI,real,1.0,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B18,SI,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B18,SI,real,1.0,R5 zona + baja ≥1 m en 8 s,True
+dataset_B18,SI,real,1.0,"R6 R5 + llega a <0,8 m",True
+dataset_B18,SI,real,1.0,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B18,SI,real,1.0,Random Forest (trayectoria),True
+dataset_B18,SI,real,1.0,Gradient Boosting (trayectoria),True
+dataset_B18,SI,real,1.0,SVM (RBF) (trayectoria),True
+dataset_B18,SI,0.3,0.4,R0 solo en la zona,True
+dataset_B18,SI,0.3,0.4,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B18,SI,0.3,0.4,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B18,SI,0.3,0.4,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B18,SI,0.3,0.4,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B18,SI,0.3,0.4,R5 zona + baja ≥1 m en 8 s,True
+dataset_B18,SI,0.3,0.4,"R6 R5 + llega a <0,8 m",True
+dataset_B18,SI,0.3,0.4,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B18,SI,0.3,0.4,Random Forest (trayectoria),True
+dataset_B18,SI,0.3,0.4,Gradient Boosting (trayectoria),True
+dataset_B18,SI,0.3,0.4,SVM (RBF) (trayectoria),True
+dataset_B18,SI,0.6,0.9,R0 solo en la zona,True
+dataset_B18,SI,0.6,0.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B18,SI,0.6,0.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B18,SI,0.6,0.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B18,SI,0.6,0.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B18,SI,0.6,0.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_B18,SI,0.6,0.9,"R6 R5 + llega a <0,8 m",True
+dataset_B18,SI,0.6,0.9,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B18,SI,0.6,0.9,Random Forest (trayectoria),True
+dataset_B18,SI,0.6,0.9,Gradient Boosting (trayectoria),True
+dataset_B18,SI,0.6,0.9,SVM (RBF) (trayectoria),True
+dataset_B18,SI,1.0,1.4,R0 solo en la zona,True
+dataset_B18,SI,1.0,1.4,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B18,SI,1.0,1.4,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B18,SI,1.0,1.4,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B18,SI,1.0,1.4,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B18,SI,1.0,1.4,R5 zona + baja ≥1 m en 8 s,True
+dataset_B18,SI,1.0,1.4,"R6 R5 + llega a <0,8 m",True
+dataset_B18,SI,1.0,1.4,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B18,SI,1.0,1.4,Random Forest (trayectoria),False
+dataset_B18,SI,1.0,1.4,Gradient Boosting (trayectoria),True
+dataset_B18,SI,1.0,1.4,SVM (RBF) (trayectoria),False
+dataset_B18,SI,1.3,1.9,R0 solo en la zona,True
+dataset_B18,SI,1.3,1.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B18,SI,1.3,1.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B18,SI,1.3,1.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B18,SI,1.3,1.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B18,SI,1.3,1.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_B18,SI,1.3,1.9,"R6 R5 + llega a <0,8 m",True
+dataset_B18,SI,1.3,1.9,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B18,SI,1.3,1.9,Random Forest (trayectoria),False
+dataset_B18,SI,1.3,1.9,Gradient Boosting (trayectoria),False
+dataset_B18,SI,1.3,1.9,SVM (RBF) (trayectoria),False
+dataset_D02,SI,real,1.0,R0 solo en la zona,True
+dataset_D02,SI,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_D02,SI,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_D02,SI,real,1.0,"R3 zona + velocidad 4 s < -0,15",True
+dataset_D02,SI,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_D02,SI,real,1.0,R5 zona + baja ≥1 m en 8 s,True
+dataset_D02,SI,real,1.0,"R6 R5 + llega a <0,8 m",True
+dataset_D02,SI,real,1.0,"R7 R5 + llega a <0,8 m y se para",True
+dataset_D02,SI,real,1.0,Random Forest (trayectoria),True
+dataset_D02,SI,real,1.0,Gradient Boosting (trayectoria),True
+dataset_D02,SI,real,1.0,SVM (RBF) (trayectoria),True
+dataset_D02,SI,0.3,0.6,R0 solo en la zona,True
+dataset_D02,SI,0.3,0.6,"R1 zona + pendiente 2 s < -0,05",True
+dataset_D02,SI,0.3,0.6,"R2 zona + velocidad 4 s < -0,05",True
+dataset_D02,SI,0.3,0.6,"R3 zona + velocidad 4 s < -0,15",True
+dataset_D02,SI,0.3,0.6,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_D02,SI,0.3,0.6,R5 zona + baja ≥1 m en 8 s,True
+dataset_D02,SI,0.3,0.6,"R6 R5 + llega a <0,8 m",True
+dataset_D02,SI,0.3,0.6,"R7 R5 + llega a <0,8 m y se para",True
+dataset_D02,SI,0.3,0.6,Random Forest (trayectoria),True
+dataset_D02,SI,0.3,0.6,Gradient Boosting (trayectoria),True
+dataset_D02,SI,0.3,0.6,SVM (RBF) (trayectoria),True
+dataset_D02,SI,0.6,1.1,R0 solo en la zona,True
+dataset_D02,SI,0.6,1.1,"R1 zona + pendiente 2 s < -0,05",True
+dataset_D02,SI,0.6,1.1,"R2 zona + velocidad 4 s < -0,05",True
+dataset_D02,SI,0.6,1.1,"R3 zona + velocidad 4 s < -0,15",True
+dataset_D02,SI,0.6,1.1,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_D02,SI,0.6,1.1,R5 zona + baja ≥1 m en 8 s,True
+dataset_D02,SI,0.6,1.1,"R6 R5 + llega a <0,8 m",True
+dataset_D02,SI,0.6,1.1,"R7 R5 + llega a <0,8 m y se para",True
+dataset_D02,SI,0.6,1.1,Random Forest (trayectoria),True
+dataset_D02,SI,0.6,1.1,Gradient Boosting (trayectoria),True
+dataset_D02,SI,0.6,1.1,SVM (RBF) (trayectoria),True
+dataset_D02,SI,1.0,1.9,R0 solo en la zona,True
+dataset_D02,SI,1.0,1.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_D02,SI,1.0,1.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_D02,SI,1.0,1.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_D02,SI,1.0,1.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_D02,SI,1.0,1.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_D02,SI,1.0,1.9,"R6 R5 + llega a <0,8 m",True
+dataset_D02,SI,1.0,1.9,"R7 R5 + llega a <0,8 m y se para",True
+dataset_D02,SI,1.0,1.9,Random Forest (trayectoria),False
+dataset_D02,SI,1.0,1.9,Gradient Boosting (trayectoria),False
+dataset_D02,SI,1.0,1.9,SVM (RBF) (trayectoria),False
+dataset_D02,SI,1.3,2.5,R0 solo en la zona,True
+dataset_D02,SI,1.3,2.5,"R1 zona + pendiente 2 s < -0,05",True
+dataset_D02,SI,1.3,2.5,"R2 zona + velocidad 4 s < -0,05",True
+dataset_D02,SI,1.3,2.5,"R3 zona + velocidad 4 s < -0,15",True
+dataset_D02,SI,1.3,2.5,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_D02,SI,1.3,2.5,R5 zona + baja ≥1 m en 8 s,True
+dataset_D02,SI,1.3,2.5,"R6 R5 + llega a <0,8 m",True
+dataset_D02,SI,1.3,2.5,"R7 R5 + llega a <0,8 m y se para",True
+dataset_D02,SI,1.3,2.5,Random Forest (trayectoria),False
+dataset_D02,SI,1.3,2.5,Gradient Boosting (trayectoria),False
+dataset_D02,SI,1.3,2.5,SVM (RBF) (trayectoria),False
+dataset_B14,NO difícil,real,1.0,R0 solo en la zona,True
+dataset_B14,NO difícil,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B14,NO difícil,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B14,NO difícil,real,1.0,"R3 zona + velocidad 4 s < -0,15",False
+dataset_B14,NO difícil,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",False
+dataset_B14,NO difícil,real,1.0,R5 zona + baja ≥1 m en 8 s,False
+dataset_B14,NO difícil,real,1.0,"R6 R5 + llega a <0,8 m",False
+dataset_B14,NO difícil,real,1.0,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B14,NO difícil,real,1.0,Random Forest (trayectoria),False
+dataset_B14,NO difícil,real,1.0,Gradient Boosting (trayectoria),False
+dataset_B14,NO difícil,real,1.0,SVM (RBF) (trayectoria),False
+dataset_B14,NO difícil,0.3,2.7,R0 solo en la zona,True
+dataset_B14,NO difícil,0.3,2.7,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B14,NO difícil,0.3,2.7,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B14,NO difícil,0.3,2.7,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B14,NO difícil,0.3,2.7,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B14,NO difícil,0.3,2.7,R5 zona + baja ≥1 m en 8 s,True
+dataset_B14,NO difícil,0.3,2.7,"R6 R5 + llega a <0,8 m",True
+dataset_B14,NO difícil,0.3,2.7,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B14,NO difícil,0.3,2.7,Random Forest (trayectoria),True
+dataset_B14,NO difícil,0.3,2.7,Gradient Boosting (trayectoria),True
+dataset_B14,NO difícil,0.3,2.7,SVM (RBF) (trayectoria),True
+dataset_B14,NO difícil,0.6,5.5,R0 solo en la zona,True
+dataset_B14,NO difícil,0.6,5.5,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B14,NO difícil,0.6,5.5,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B14,NO difícil,0.6,5.5,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B14,NO difícil,0.6,5.5,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B14,NO difícil,0.6,5.5,R5 zona + baja ≥1 m en 8 s,True
+dataset_B14,NO difícil,0.6,5.5,"R6 R5 + llega a <0,8 m",True
+dataset_B14,NO difícil,0.6,5.5,"R7 R5 + llega a <0,8 m y se para",True
+dataset_B14,NO difícil,0.6,5.5,Random Forest (trayectoria),True
+dataset_B14,NO difícil,0.6,5.5,Gradient Boosting (trayectoria),True
+dataset_B14,NO difícil,0.6,5.5,SVM (RBF) (trayectoria),True
+dataset_B14,NO difícil,1.0,9.1,R0 solo en la zona,True
+dataset_B14,NO difícil,1.0,9.1,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B14,NO difícil,1.0,9.1,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B14,NO difícil,1.0,9.1,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B14,NO difícil,1.0,9.1,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B14,NO difícil,1.0,9.1,R5 zona + baja ≥1 m en 8 s,True
+dataset_B14,NO difícil,1.0,9.1,"R6 R5 + llega a <0,8 m",True
+dataset_B14,NO difícil,1.0,9.1,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B14,NO difícil,1.0,9.1,Random Forest (trayectoria),False
+dataset_B14,NO difícil,1.0,9.1,Gradient Boosting (trayectoria),False
+dataset_B14,NO difícil,1.0,9.1,SVM (RBF) (trayectoria),False
+dataset_B14,NO difícil,1.3,11.9,R0 solo en la zona,True
+dataset_B14,NO difícil,1.3,11.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B14,NO difícil,1.3,11.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B14,NO difícil,1.3,11.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B14,NO difícil,1.3,11.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B14,NO difícil,1.3,11.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_B14,NO difícil,1.3,11.9,"R6 R5 + llega a <0,8 m",True
+dataset_B14,NO difícil,1.3,11.9,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B14,NO difícil,1.3,11.9,Random Forest (trayectoria),False
+dataset_B14,NO difícil,1.3,11.9,Gradient Boosting (trayectoria),False
+dataset_B14,NO difícil,1.3,11.9,SVM (RBF) (trayectoria),False
+dataset_B15,NO difícil,real,1.0,R0 solo en la zona,True
+dataset_B15,NO difícil,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B15,NO difícil,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B15,NO difícil,real,1.0,"R3 zona + velocidad 4 s < -0,15",False
+dataset_B15,NO difícil,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",False
+dataset_B15,NO difícil,real,1.0,R5 zona + baja ≥1 m en 8 s,False
+dataset_B15,NO difícil,real,1.0,"R6 R5 + llega a <0,8 m",False
+dataset_B15,NO difícil,real,1.0,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B15,NO difícil,real,1.0,Random Forest (trayectoria),False
+dataset_B15,NO difícil,real,1.0,Gradient Boosting (trayectoria),False
+dataset_B15,NO difícil,real,1.0,SVM (RBF) (trayectoria),False
+dataset_B15,NO difícil,0.3,3.5,R0 solo en la zona,True
+dataset_B15,NO difícil,0.3,3.5,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B15,NO difícil,0.3,3.5,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B15,NO difícil,0.3,3.5,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B15,NO difícil,0.3,3.5,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B15,NO difícil,0.3,3.5,R5 zona + baja ≥1 m en 8 s,True
+dataset_B15,NO difícil,0.3,3.5,"R6 R5 + llega a <0,8 m",False
+dataset_B15,NO difícil,0.3,3.5,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B15,NO difícil,0.3,3.5,Random Forest (trayectoria),True
+dataset_B15,NO difícil,0.3,3.5,Gradient Boosting (trayectoria),True
+dataset_B15,NO difícil,0.3,3.5,SVM (RBF) (trayectoria),True
+dataset_B15,NO difícil,0.6,6.9,R0 solo en la zona,True
+dataset_B15,NO difícil,0.6,6.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B15,NO difícil,0.6,6.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B15,NO difícil,0.6,6.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B15,NO difícil,0.6,6.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B15,NO difícil,0.6,6.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_B15,NO difícil,0.6,6.9,"R6 R5 + llega a <0,8 m",False
+dataset_B15,NO difícil,0.6,6.9,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B15,NO difícil,0.6,6.9,Random Forest (trayectoria),False
+dataset_B15,NO difícil,0.6,6.9,Gradient Boosting (trayectoria),True
+dataset_B15,NO difícil,0.6,6.9,SVM (RBF) (trayectoria),True
+dataset_B15,NO difícil,1.0,11.6,R0 solo en la zona,True
+dataset_B15,NO difícil,1.0,11.6,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B15,NO difícil,1.0,11.6,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B15,NO difícil,1.0,11.6,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B15,NO difícil,1.0,11.6,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B15,NO difícil,1.0,11.6,R5 zona + baja ≥1 m en 8 s,True
+dataset_B15,NO difícil,1.0,11.6,"R6 R5 + llega a <0,8 m",False
+dataset_B15,NO difícil,1.0,11.6,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B15,NO difícil,1.0,11.6,Random Forest (trayectoria),False
+dataset_B15,NO difícil,1.0,11.6,Gradient Boosting (trayectoria),False
+dataset_B15,NO difícil,1.0,11.6,SVM (RBF) (trayectoria),False
+dataset_B15,NO difícil,1.3,15.0,R0 solo en la zona,True
+dataset_B15,NO difícil,1.3,15.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B15,NO difícil,1.3,15.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B15,NO difícil,1.3,15.0,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B15,NO difícil,1.3,15.0,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B15,NO difícil,1.3,15.0,R5 zona + baja ≥1 m en 8 s,True
+dataset_B15,NO difícil,1.3,15.0,"R6 R5 + llega a <0,8 m",False
+dataset_B15,NO difícil,1.3,15.0,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B15,NO difícil,1.3,15.0,Random Forest (trayectoria),False
+dataset_B15,NO difícil,1.3,15.0,Gradient Boosting (trayectoria),False
+dataset_B15,NO difícil,1.3,15.0,SVM (RBF) (trayectoria),False
+dataset_B17,NO difícil,real,1.0,R0 solo en la zona,True
+dataset_B17,NO difícil,real,1.0,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B17,NO difícil,real,1.0,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B17,NO difícil,real,1.0,"R3 zona + velocidad 4 s < -0,15",False
+dataset_B17,NO difícil,real,1.0,"R4 zona + baja ≥0,5 m en 4 s",False
+dataset_B17,NO difícil,real,1.0,R5 zona + baja ≥1 m en 8 s,False
+dataset_B17,NO difícil,real,1.0,"R6 R5 + llega a <0,8 m",False
+dataset_B17,NO difícil,real,1.0,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B17,NO difícil,real,1.0,Random Forest (trayectoria),False
+dataset_B17,NO difícil,real,1.0,Gradient Boosting (trayectoria),False
+dataset_B17,NO difícil,real,1.0,SVM (RBF) (trayectoria),False
+dataset_B17,NO difícil,0.3,2.9,R0 solo en la zona,True
+dataset_B17,NO difícil,0.3,2.9,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B17,NO difícil,0.3,2.9,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B17,NO difícil,0.3,2.9,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B17,NO difícil,0.3,2.9,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B17,NO difícil,0.3,2.9,R5 zona + baja ≥1 m en 8 s,True
+dataset_B17,NO difícil,0.3,2.9,"R6 R5 + llega a <0,8 m",False
+dataset_B17,NO difícil,0.3,2.9,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B17,NO difícil,0.3,2.9,Random Forest (trayectoria),True
+dataset_B17,NO difícil,0.3,2.9,Gradient Boosting (trayectoria),True
+dataset_B17,NO difícil,0.3,2.9,SVM (RBF) (trayectoria),True
+dataset_B17,NO difícil,0.6,5.8,R0 solo en la zona,True
+dataset_B17,NO difícil,0.6,5.8,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B17,NO difícil,0.6,5.8,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B17,NO difícil,0.6,5.8,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B17,NO difícil,0.6,5.8,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B17,NO difícil,0.6,5.8,R5 zona + baja ≥1 m en 8 s,True
+dataset_B17,NO difícil,0.6,5.8,"R6 R5 + llega a <0,8 m",False
+dataset_B17,NO difícil,0.6,5.8,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B17,NO difícil,0.6,5.8,Random Forest (trayectoria),True
+dataset_B17,NO difícil,0.6,5.8,Gradient Boosting (trayectoria),True
+dataset_B17,NO difícil,0.6,5.8,SVM (RBF) (trayectoria),True
+dataset_B17,NO difícil,1.0,9.7,R0 solo en la zona,True
+dataset_B17,NO difícil,1.0,9.7,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B17,NO difícil,1.0,9.7,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B17,NO difícil,1.0,9.7,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B17,NO difícil,1.0,9.7,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B17,NO difícil,1.0,9.7,R5 zona + baja ≥1 m en 8 s,True
+dataset_B17,NO difícil,1.0,9.7,"R6 R5 + llega a <0,8 m",False
+dataset_B17,NO difícil,1.0,9.7,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B17,NO difícil,1.0,9.7,Random Forest (trayectoria),False
+dataset_B17,NO difícil,1.0,9.7,Gradient Boosting (trayectoria),False
+dataset_B17,NO difícil,1.0,9.7,SVM (RBF) (trayectoria),False
+dataset_B17,NO difícil,1.3,12.6,R0 solo en la zona,True
+dataset_B17,NO difícil,1.3,12.6,"R1 zona + pendiente 2 s < -0,05",True
+dataset_B17,NO difícil,1.3,12.6,"R2 zona + velocidad 4 s < -0,05",True
+dataset_B17,NO difícil,1.3,12.6,"R3 zona + velocidad 4 s < -0,15",True
+dataset_B17,NO difícil,1.3,12.6,"R4 zona + baja ≥0,5 m en 4 s",True
+dataset_B17,NO difícil,1.3,12.6,R5 zona + baja ≥1 m en 8 s,True
+dataset_B17,NO difícil,1.3,12.6,"R6 R5 + llega a <0,8 m",False
+dataset_B17,NO difícil,1.3,12.6,"R7 R5 + llega a <0,8 m y se para",False
+dataset_B17,NO difícil,1.3,12.6,Random Forest (trayectoria),False
+dataset_B17,NO difícil,1.3,12.6,Gradient Boosting (trayectoria),False
+dataset_B17,NO difícil,1.3,12.6,SVM (RBF) (trayectoria),False

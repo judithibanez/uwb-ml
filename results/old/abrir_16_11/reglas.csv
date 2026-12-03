@@ -1,0 +1,9 @@
+regla,detectadas,de_SI,falsas_dificiles,de_dificiles,falsas_resto,de_resto,antes_de_zona,retraso_medio_s,falsas_en
+R0 solo en la zona,4,4,3,3,17,27,2,0.2,"B01, B01_2, B02, B03, B07_dreta, B07_izq, B08_dreta, B08_izq, B09, B13, B14, B15, B17, B20, C01, C02, C03, C08, C11, D06"
+"R1 zona + pendiente 2 s < -0,05",4,4,3,3,15,27,2,0.2,"B01, B01_2, B02, B03, B07_dreta, B07_izq, B08_izq, B09, B13, B14, B15, B17, B20, C01, C02, C03, C08, D06"
+"R2 zona + velocidad 4 s < -0,05",4,4,3,3,13,27,2,0.2,"B01, B01_2, B02, B03, B07_dreta, B08_izq, B09, B13, B14, B15, B17, B20, C01, C02, C03, D06"
+"R3 zona + velocidad 4 s < -0,15",4,4,0,3,8,27,2,0.2,"B01, B01_2, B02, B03, B07_dreta, B20, C01, C03"
+"R4 zona + baja ≥0,5 m en 4 s",4,4,0,3,4,27,2,0.2,"B01, B01_2, B02, B09"
+R5 zona + baja ≥1 m en 8 s,4,4,0,3,1,27,2,0.2,B01_2
+"R6 R5 + llega a <0,8 m",4,4,0,3,1,27,0,2.8,B01_2
+"R7 R5 + llega a <0,8 m y se para",4,4,0,3,0,27,0,4.8,

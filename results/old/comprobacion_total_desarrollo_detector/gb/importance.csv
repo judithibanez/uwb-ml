@@ -1,0 +1,16 @@
+,importance
+energia_cerca_db,0.2665
+tap_pico_residuo_m,0.0299
+detector_presente,0.0077
+score_max,0.0073
+dist_detector_m,0.0046
+coherencia_RX,0.0036
+energia_lejos_db,0.0035
+ratio_potencia_RX_db,0.003
+tap_fuerte_m,0.0023
+fase_cos,0.0013
+dist_std_m,0.0013
+fase_sin,0.0008
+pendiente_m_s,0.0002
+score_medio,-0.0006
+pico_residuo_db,-0.0006

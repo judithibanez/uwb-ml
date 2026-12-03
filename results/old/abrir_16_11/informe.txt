@@ -1,0 +1,121 @@
+34 sesiones: 4 SI, 3 NO difíciles, 27 NO. Ventanas SI: 31
+Entra en la zona / llega (s): B11 17.0/20.0, B12 12.8/17.3, B18 28.1/29.7, D02 7.9/9.6
+
+REGLAS (la zona la decide el SVM, 2 ventanas seguidas):
+                           regla  detectadas  de_SI  falsas_dificiles  de_dificiles  falsas_resto  de_resto  antes_de_zona  retraso_medio_s                                                                                                                falsas_en
+              R0 solo en la zona           4      4                 3             3            17        27              2              0.2 B01, B01_2, B02, B03, B07_dreta, B07_izq, B08_dreta, B08_izq, B09, B13, B14, B15, B17, B20, C01, C02, C03, C08, C11, D06
+ R1 zona + pendiente 2 s < -0,05           4      4                 3             3            15        27              2              0.2                 B01, B01_2, B02, B03, B07_dreta, B07_izq, B08_izq, B09, B13, B14, B15, B17, B20, C01, C02, C03, C08, D06
+ R2 zona + velocidad 4 s < -0,05           4      4                 3             3            13        27              2              0.2                               B01, B01_2, B02, B03, B07_dreta, B08_izq, B09, B13, B14, B15, B17, B20, C01, C02, C03, D06
+ R3 zona + velocidad 4 s < -0,15           4      4                 0             3             8        27              2              0.2                                                                           B01, B01_2, B02, B03, B07_dreta, B20, C01, C03
+    R4 zona + baja ≥0,5 m en 4 s           4      4                 0             3             4        27              2              0.2                                                                                                     B01, B01_2, B02, B09
+      R5 zona + baja ≥1 m en 8 s           4      4                 0             3             1        27              2              0.2                                                                                                                    B01_2
+          R6 R5 + llega a <0,8 m           4      4                 0             3             1        27              0              2.8                                                                                                                    B01_2
+R7 R5 + llega a <0,8 m y se para           4      4                 0             3             0        27              0              4.8                                                                                                                         
+
+MODELOS por grupos de variables y con una sola (AP al azar = 0.007; sesiones: media de 6 repeticiones; detectadas de 4, difíciles de 3):
+                     grupo modelo    AP  AP_std  detectadas  falsas_dificiles  falsas_resto
+      instantáneas del CIR     rf 0.199   0.022        1.00              0.00          1.00
+      instantáneas del CIR     gb 0.199   0.018        1.83              0.00          6.00
+      instantáneas del CIR    svm 0.296   0.055        4.00              2.67          9.33
+detector de la placa (2 s)     rf 0.190   0.035        0.33              0.00          0.67
+detector de la placa (2 s)     gb 0.157   0.018        3.00              0.00          5.33
+detector de la placa (2 s)    svm 0.267   0.028        4.00              3.00         10.33
+               trayectoria     rf 0.777   0.036        2.67              0.00          1.00
+               trayectoria     gb 0.582   0.049        4.00              0.00          1.00
+               trayectoria    svm 0.946   0.005        4.00              0.00          0.00
+  tendencias del CIR (4 s)     rf 0.629   0.064        3.00              0.00          0.00
+  tendencias del CIR (4 s)     gb 0.568   0.066        3.67              0.00          0.00
+  tendencias del CIR (4 s)    svm 0.625   0.020        4.00              1.33          0.67
+  trayectoria + tendencias     rf 0.770   0.017        3.00              0.00          1.00
+  trayectoria + tendencias     gb 0.613   0.041        4.00              0.00          1.00
+  trayectoria + tendencias    svm 0.911   0.004        4.00              0.00          0.00
+             sin velocidad     rf 0.643   0.048        3.00              0.00          1.17
+             sin velocidad     gb 0.546   0.069        4.00              0.50          1.83
+             sin velocidad    svm 0.602   0.039        4.00              1.33          4.00
+               solo dist_m     rf 0.019   0.003        0.00              0.50          3.33
+               solo dist_m     gb 0.027   0.004        3.83              3.00         12.83
+               solo dist_m    svm 0.016   0.002        4.00              3.00         17.00
+               solo vel_2s     rf 0.048   0.009        0.17              0.00          1.17
+               solo vel_2s     gb 0.103   0.008        4.00              3.00         10.00
+               solo vel_2s    svm 0.142   0.011        4.00              3.00         10.50
+               solo vel_4s     rf 0.037   0.004        1.00              0.00          0.67
+               solo vel_4s     gb 0.117   0.035        2.17              0.00          6.67
+               solo vel_4s    svm 0.125   0.011        4.00              0.00          4.83
+            solo bajada_4s     rf 0.075   0.029        0.50              0.00          1.50
+            solo bajada_4s     gb 0.165   0.011        3.17              0.00          2.00
+            solo bajada_4s    svm 0.113   0.007        4.00              0.00          3.00
+            solo bajada_8s     rf 0.438   0.012        3.33              0.00          1.00
+            solo bajada_8s     gb 0.482   0.012        4.00              0.00          1.00
+            solo bajada_8s    svm 0.629   0.012        4.00              0.00          1.00
+  solo frac_acercandose_4s     rf 0.164   0.012        4.00              1.33          4.33
+  solo frac_acercandose_4s     gb 0.185   0.012        4.00              1.33          4.33
+  solo frac_acercandose_4s    svm 0.179   0.020        4.00              2.00          5.00
+           solo cambio_vel     rf 0.007   0.000        0.00              0.00          0.33
+           solo cambio_vel     gb 0.007   0.001        2.00              2.33         10.33
+           solo cambio_vel    svm 0.019   0.011        3.83              3.00         13.00
+       solo tiempo_en_zona     rf 0.007   0.000        0.00              0.00          2.17
+       solo tiempo_en_zona     gb 0.078   0.011        4.00              3.00         16.00
+       solo tiempo_en_zona    svm 0.084   0.016        4.00              3.00         16.00
+   solo d_energia_cerca_4s     rf 0.091   0.010        0.00              0.00          4.00
+   solo d_energia_cerca_4s     gb 0.116   0.009        4.00              1.00         15.00
+   solo d_energia_cerca_4s    svm 0.108   0.003        4.00              1.00         15.67
+   solo d_energia_lejos_4s     rf 0.007   0.000        0.00              0.00          0.00
+   solo d_energia_lejos_4s     gb 0.013   0.001        2.17              2.33         14.00
+   solo d_energia_lejos_4s    svm 0.024   0.007        4.00              3.00         16.00
+        solo d_tap_pico_4s     rf 0.059   0.004        2.00              0.00          0.50
+        solo d_tap_pico_4s     gb 0.086   0.008        4.00              0.17          2.83
+        solo d_tap_pico_4s    svm 0.105   0.017        4.00              1.50          5.00
+         solo giro_fase_4s     rf 0.011   0.001        0.00              0.00          0.17
+         solo giro_fase_4s     gb 0.012   0.001        0.50              1.67          8.67
+         solo giro_fase_4s    svm 0.011   0.001        3.00              3.00         14.00
+     solo energia_cerca_db     rf 0.011   0.001        0.17              0.17          2.00
+     solo energia_cerca_db     gb 0.043   0.008        4.00              3.00          9.67
+     solo energia_cerca_db    svm 0.042   0.009        4.00              3.00         12.33
+      solo pico_residuo_db     rf 0.012   0.001        0.00              0.00          1.50
+      solo pico_residuo_db     gb 0.027   0.006        3.00              2.50         11.33
+      solo pico_residuo_db    svm 0.020   0.002        4.00              3.00         13.00
+        solo coherencia_RX     rf 0.029   0.002        2.00              2.33          8.00
+        solo coherencia_RX     gb 0.031   0.008        2.00              2.33         11.33
+        solo coherencia_RX    svm 0.016   0.002        4.00              3.00         17.00
+        solo pendiente_m_s     rf 0.042   0.008        0.17              0.00          1.00
+        solo pendiente_m_s     gb 0.101   0.008        4.00              3.00         10.00
+        solo pendiente_m_s    svm 0.138   0.010        4.00              3.00         10.50
+           solo dist_std_m     rf 0.019   0.002        0.00              0.33          3.00
+           solo dist_std_m     gb 0.042   0.004        4.00              3.00          9.17
+           solo dist_std_m    svm 0.067   0.015        4.00              3.00         13.00
+
+SELECCIÓN HACIA DELANTE por AP (optimista: elige y puntúa con los mismos tests):
+modelo  n               añade    AP  AP_std  detectadas  falsas_dificiles  falsas_resto
+    rf  1           bajada_8s 0.438   0.012        3.33               0.0          1.00
+    rf  2          cambio_vel 0.661   0.031        4.00               0.0          1.00
+    rf  3       pendiente_m_s 0.812   0.020        4.00               0.0          1.00
+    rf  4  d_energia_lejos_4s 0.816   0.008        4.00               0.0          1.00
+    rf  5              vel_2s 0.839   0.016        4.00               0.0          1.00
+    gb  1           bajada_8s 0.482   0.012        4.00               0.0          1.00
+    gb  2          cambio_vel 0.662   0.081        3.83               0.0          1.00
+    gb  3 frac_acercandose_4s 0.640   0.050        4.00               0.0          1.00
+    gb  4  d_energia_cerca_4s 0.593   0.070        4.00               0.0          1.00
+    gb  5       coherencia_RX 0.629   0.091        4.00               0.0          1.00
+   svm  1           bajada_8s 0.629   0.012        4.00               0.0          1.00
+   svm  2          cambio_vel 0.871   0.016        4.00               0.0          1.00
+   svm  3    energia_cerca_db 0.959   0.018        4.00               0.0          1.00
+   svm  4 frac_acercandose_4s 0.981   0.011        4.00               0.0          0.67
+   svm  5              vel_2s 0.984   0.002        4.00               0.0          0.00
+
+SIMULACIÓN DE VELOCIDAD (m/s entre 2,4 y 1,5 m; zona = distancia < 1,5 m). Cuántas sesiones abren (SI: de 4, cuantas más mejor; NO difícil: de 3, cuantas menos mejor):
+tipo                               SI                 NO difícil                
+velocidad                        real 0.3 0.6 1.0 1.3       real 0.3 0.6 1.0 1.3
+decision                                                                        
+R0 solo en la zona                  4   4   4   4   4          3   3   3   3   3
+R1 zona + pendiente 2 s < -0,05     4   4   4   4   4          3   3   3   3   3
+R2 zona + velocidad 4 s < -0,05     4   4   4   4   4          3   3   3   3   3
+R3 zona + velocidad 4 s < -0,15     4   4   4   4   4          0   3   3   3   3
+R4 zona + baja ≥0,5 m en 4 s        4   4   4   4   4          0   3   3   3   3
+R5 zona + baja ≥1 m en 8 s          4   4   4   4   4          0   3   3   3   3
+R6 R5 + llega a <0,8 m              4   4   4   4   4          0   1   1   1   1
+R7 R5 + llega a <0,8 m y se para    4   4   4   4   4          0   1   1   0   0
+Random Forest (trayectoria)         3   4   4   0   0          0   3   2   0   0
+Gradient Boosting (trayectoria)     4   4   4   2   0          0   3   3   0   0
+SVM (RBF) (trayectoria)             4   4   4   0   0          0   3   3   0   0
+
+2.1 min

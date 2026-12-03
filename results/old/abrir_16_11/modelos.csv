@@ -1,0 +1,70 @@
+grupo,modelo,AP,AP_std,detectadas,falsas_dificiles,falsas_resto
+instantáneas del CIR,rf,0.199,0.022,1.0,0.0,1.0
+instantáneas del CIR,gb,0.199,0.018,1.83,0.0,6.0
+instantáneas del CIR,svm,0.296,0.055,4.0,2.67,9.33
+detector de la placa (2 s),rf,0.19,0.035,0.33,0.0,0.67
+detector de la placa (2 s),gb,0.157,0.018,3.0,0.0,5.33
+detector de la placa (2 s),svm,0.267,0.028,4.0,3.0,10.33
+trayectoria,rf,0.777,0.036,2.67,0.0,1.0
+trayectoria,gb,0.582,0.049,4.0,0.0,1.0
+trayectoria,svm,0.946,0.005,4.0,0.0,0.0
+tendencias del CIR (4 s),rf,0.629,0.064,3.0,0.0,0.0
+tendencias del CIR (4 s),gb,0.568,0.066,3.67,0.0,0.0
+tendencias del CIR (4 s),svm,0.625,0.02,4.0,1.33,0.67
+trayectoria + tendencias,rf,0.77,0.017,3.0,0.0,1.0
+trayectoria + tendencias,gb,0.613,0.041,4.0,0.0,1.0
+trayectoria + tendencias,svm,0.911,0.004,4.0,0.0,0.0
+sin velocidad,rf,0.643,0.048,3.0,0.0,1.17
+sin velocidad,gb,0.546,0.069,4.0,0.5,1.83
+sin velocidad,svm,0.602,0.039,4.0,1.33,4.0
+solo dist_m,rf,0.019,0.003,0.0,0.5,3.33
+solo dist_m,gb,0.027,0.004,3.83,3.0,12.83
+solo dist_m,svm,0.016,0.002,4.0,3.0,17.0
+solo vel_2s,rf,0.048,0.009,0.17,0.0,1.17
+solo vel_2s,gb,0.103,0.008,4.0,3.0,10.0
+solo vel_2s,svm,0.142,0.011,4.0,3.0,10.5
+solo vel_4s,rf,0.037,0.004,1.0,0.0,0.67
+solo vel_4s,gb,0.117,0.035,2.17,0.0,6.67
+solo vel_4s,svm,0.125,0.011,4.0,0.0,4.83
+solo bajada_4s,rf,0.075,0.029,0.5,0.0,1.5
+solo bajada_4s,gb,0.165,0.011,3.17,0.0,2.0
+solo bajada_4s,svm,0.113,0.007,4.0,0.0,3.0
+solo bajada_8s,rf,0.438,0.012,3.33,0.0,1.0
+solo bajada_8s,gb,0.482,0.012,4.0,0.0,1.0
+solo bajada_8s,svm,0.629,0.012,4.0,0.0,1.0
+solo frac_acercandose_4s,rf,0.164,0.012,4.0,1.33,4.33
+solo frac_acercandose_4s,gb,0.185,0.012,4.0,1.33,4.33
+solo frac_acercandose_4s,svm,0.179,0.02,4.0,2.0,5.0
+solo cambio_vel,rf,0.007,0.0,0.0,0.0,0.33
+solo cambio_vel,gb,0.007,0.001,2.0,2.33,10.33
+solo cambio_vel,svm,0.019,0.011,3.83,3.0,13.0
+solo tiempo_en_zona,rf,0.007,0.0,0.0,0.0,2.17
+solo tiempo_en_zona,gb,0.078,0.011,4.0,3.0,16.0
+solo tiempo_en_zona,svm,0.084,0.016,4.0,3.0,16.0
+solo d_energia_cerca_4s,rf,0.091,0.01,0.0,0.0,4.0
+solo d_energia_cerca_4s,gb,0.116,0.009,4.0,1.0,15.0
+solo d_energia_cerca_4s,svm,0.108,0.003,4.0,1.0,15.67
+solo d_energia_lejos_4s,rf,0.007,0.0,0.0,0.0,0.0
+solo d_energia_lejos_4s,gb,0.013,0.001,2.17,2.33,14.0
+solo d_energia_lejos_4s,svm,0.024,0.007,4.0,3.0,16.0
+solo d_tap_pico_4s,rf,0.059,0.004,2.0,0.0,0.5
+solo d_tap_pico_4s,gb,0.086,0.008,4.0,0.17,2.83
+solo d_tap_pico_4s,svm,0.105,0.017,4.0,1.5,5.0
+solo giro_fase_4s,rf,0.011,0.001,0.0,0.0,0.17
+solo giro_fase_4s,gb,0.012,0.001,0.5,1.67,8.67
+solo giro_fase_4s,svm,0.011,0.001,3.0,3.0,14.0
+solo energia_cerca_db,rf,0.011,0.001,0.17,0.17,2.0
+solo energia_cerca_db,gb,0.043,0.008,4.0,3.0,9.67
+solo energia_cerca_db,svm,0.042,0.009,4.0,3.0,12.33
+solo pico_residuo_db,rf,0.012,0.001,0.0,0.0,1.5
+solo pico_residuo_db,gb,0.027,0.006,3.0,2.5,11.33
+solo pico_residuo_db,svm,0.02,0.002,4.0,3.0,13.0
+solo coherencia_RX,rf,0.029,0.002,2.0,2.33,8.0
+solo coherencia_RX,gb,0.031,0.008,2.0,2.33,11.33
+solo coherencia_RX,svm,0.016,0.002,4.0,3.0,17.0
+solo pendiente_m_s,rf,0.042,0.008,0.17,0.0,1.0
+solo pendiente_m_s,gb,0.101,0.008,4.0,3.0,10.0
+solo pendiente_m_s,svm,0.138,0.01,4.0,3.0,10.5
+solo dist_std_m,rf,0.019,0.002,0.0,0.33,3.0
+solo dist_std_m,gb,0.042,0.004,4.0,3.0,9.17
+solo dist_std_m,svm,0.067,0.015,4.0,3.0,13.0

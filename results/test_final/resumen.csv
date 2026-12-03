@@ -1,0 +1,7 @@
+carpeta,variante,modelo,exactitud_equilibrada,falsos_inside,inside_no_detectados,auc,inside_detectados_1pct,cv_exactitud_equilibrada,cv_falsos_inside,cv_inside_no_detectados
+results/total_desarrollo,sin detector,Random Forest,0.9209,0.0049,0.1533,0.9866,0.8613,0.9315,0.0308,0.1061
+results/total_desarrollo,sin detector,Gradient Boosting,0.9367,0.0025,0.1241,0.9811,0.9124,0.9292,0.0534,0.0881
+results/total_desarrollo,sin detector,SVM (RBF),0.9401,0.0542,0.0657,0.977,0.7518,0.9189,0.0758,0.0864
+results/total_desarrollo_detector,con detector,Random Forest,0.9294,0.0099,0.1314,0.9922,0.8686,0.9336,0.0342,0.0985
+results/total_desarrollo_detector,con detector,Gradient Boosting,0.9306,0.0074,0.1314,0.9913,0.8686,0.9383,0.0403,0.0831
+results/total_desarrollo_detector,con detector,SVM (RBF),0.9437,0.0616,0.0511,0.9832,0.6277,0.9338,0.0795,0.0528

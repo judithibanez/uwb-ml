@@ -1,5 +1,7 @@
-PROYECTO UWB v3 - TODO EN UNA CARPETA
+PROYECTO UWB v4 - TODO EN UNA CARPETA
 =====================================
+
+NUEVO EN v4: radar con distancia y angulo (en vivo y sobre grabaciones). Ver LEEME_radar.md y 4_ver_radar.bat.
 
 EMPIEZA AQUI
   1. Descomprime el zip entero en una carpeta (por ejemplo en Documentos).

@@ -1,0 +1,10 @@
+,importance
+energia_cerca_db,0.1273
+tap_fuerte_m,0.0337
+pico_residuo_db,0.0208
+energia_lejos_db,0.0134
+tap_pico_residuo_m,0.0119
+fase_sin,0.0024
+fase_cos,0.0004
+ratio_potencia_RX_db,-0.0007
+coherencia_RX,-0.0058

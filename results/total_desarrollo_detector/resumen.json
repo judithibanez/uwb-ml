@@ -1,0 +1,193 @@
+{
+  "data": "data/real/dataset_total_desarrollo.csv",
+  "hash": "c77a1e856fa8",
+  "note": "igual, con las columnas del detector; .venv de este proyecto (sklearn 1.6.1)",
+  "created": "2026-12-03 13:21:11",
+  "protocol": {
+    "folds": 5,
+    "repeats": 6,
+    "seed": 0,
+    "group": "session",
+    "stratified_by": "etiqueta original"
+  },
+  "n_windows": 1328,
+  "sessions": [
+    "A01_1",
+    "A01_2",
+    "A02_2",
+    "A02_3",
+    "A03_2",
+    "A03_3",
+    "A04_2",
+    "A04_3",
+    "B01_1",
+    "B01_3",
+    "B02_1",
+    "B02_3",
+    "B03_1",
+    "B03_3",
+    "B04_1",
+    "B04_3",
+    "B05_1",
+    "B05_3",
+    "B07_d1",
+    "B07_d2",
+    "B07_d3",
+    "B07_i2",
+    "B07_i3",
+    "B08_d1",
+    "B08_d2",
+    "B08_i1",
+    "B08_i2",
+    "B08_i3",
+    "B09_1",
+    "B09_2",
+    "B10_1.30_1",
+    "B10_1.30_2",
+    "B10_1.70_1",
+    "B10_1.70_2",
+    "B16_di1",
+    "B16_di2",
+    "B16_di3",
+    "B16_id2",
+    "B16_id3",
+    "C01_1",
+    "C01_2",
+    "C02_1",
+    "C02_2",
+    "C03_2",
+    "C03_3",
+    "C05_1",
+    "C05_3",
+    "C06_1",
+    "C06_3",
+    "C07_1",
+    "C08_2",
+    "C08_3",
+    "C10_1",
+    "C10_3",
+    "C11_1",
+    "C11_3",
+    "C12_1",
+    "C12_2",
+    "C13_1",
+    "C13_3",
+    "C16_1",
+    "C16_3",
+    "D06_2",
+    "D06_3",
+    "D07_2",
+    "D07_3"
+  ],
+  "features": [
+    "energia_cerca_db",
+    "energia_lejos_db",
+    "pico_residuo_db",
+    "tap_pico_residuo_m",
+    "tap_fuerte_m",
+    "coherencia_RX",
+    "ratio_potencia_RX_db",
+    "score_medio",
+    "score_max",
+    "detector_presente",
+    "dist_detector_m",
+    "dist_std_m",
+    "pendiente_m_s",
+    "fase_sin",
+    "fase_cos"
+  ],
+  "with_detector": true,
+  "windows_per_class": {
+    "outside": 937,
+    "inside": 391
+  },
+  "models": {
+    "rf": {
+      "title": "Random Forest",
+      "mean": {
+        "accuracy": 0.9468,
+        "balanced_accuracy": 0.9336,
+        "precision_inside": 0.9014,
+        "recall_inside": 0.9015,
+        "f1_inside": 0.8954,
+        "roc_auc": 0.9826,
+        "false_alarm_rate": 0.0342,
+        "miss_rate": 0.0985
+      },
+      "std": {
+        "accuracy": 0.0402,
+        "balanced_accuracy": 0.049,
+        "precision_inside": 0.1112,
+        "recall_inside": 0.0903,
+        "f1_inside": 0.0811,
+        "roc_auc": 0.0174,
+        "false_alarm_rate": 0.0364,
+        "miss_rate": 0.0903
+      },
+      "inside_detected_at_1pct_false_inside": 0.808,
+      "by_scenario": {
+        "dentro": 0.9577,
+        "fuera_no_zona_o_nadie": 0.9643,
+        "fuera_zona": 0.9015
+      }
+    },
+    "gb": {
+      "title": "Gradient Boosting",
+      "mean": {
+        "accuracy": 0.9471,
+        "balanced_accuracy": 0.9383,
+        "precision_inside": 0.8818,
+        "recall_inside": 0.9169,
+        "f1_inside": 0.8894,
+        "roc_auc": 0.9819,
+        "false_alarm_rate": 0.0403,
+        "miss_rate": 0.0831
+      },
+      "std": {
+        "accuracy": 0.0271,
+        "balanced_accuracy": 0.0354,
+        "precision_inside": 0.1451,
+        "recall_inside": 0.0726,
+        "f1_inside": 0.0958,
+        "roc_auc": 0.0161,
+        "false_alarm_rate": 0.0366,
+        "miss_rate": 0.0726
+      },
+      "inside_detected_at_1pct_false_inside": 0.8112,
+      "by_scenario": {
+        "dentro": 0.9536,
+        "fuera_no_zona_o_nadie": 0.9536,
+        "fuera_zona": 0.9169
+      }
+    },
+    "svm": {
+      "title": "SVM (RBF)",
+      "mean": {
+        "accuracy": 0.93,
+        "balanced_accuracy": 0.9338,
+        "precision_inside": 0.8186,
+        "recall_inside": 0.9472,
+        "f1_inside": 0.8667,
+        "roc_auc": 0.9743,
+        "false_alarm_rate": 0.0795,
+        "miss_rate": 0.0528
+      },
+      "std": {
+        "accuracy": 0.0428,
+        "balanced_accuracy": 0.0411,
+        "precision_inside": 0.167,
+        "recall_inside": 0.052,
+        "f1_inside": 0.1177,
+        "roc_auc": 0.0235,
+        "false_alarm_rate": 0.0637,
+        "miss_rate": 0.052
+      },
+      "inside_detected_at_1pct_false_inside": 0.5584,
+      "by_scenario": {
+        "dentro": 0.9156,
+        "fuera_no_zona_o_nadie": 0.916,
+        "fuera_zona": 0.9472
+      }
+    }
+  }
+}

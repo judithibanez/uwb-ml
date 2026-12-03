@@ -1,0 +1,157 @@
+{
+  "test": "data/real/dataset_total_test.csv",
+  "hash": "34bd4a5e0a80",
+  "created": "2026-12-03 13:21:43",
+  "sklearn": "1.6.1",
+  "n_windows": 543,
+  "sessions": [
+    "A01_3",
+    "A02_1",
+    "A03_1",
+    "B01_2",
+    "B02_2",
+    "B03_2",
+    "B04_2",
+    "B05_2",
+    "B07_i1",
+    "B08_d3",
+    "B09_3",
+    "B10_1.30_3",
+    "B10_1.70_3",
+    "B16_id1",
+    "C01_3",
+    "C02_3",
+    "C03_1",
+    "C05_2",
+    "C06_2",
+    "C07_3",
+    "C08_1",
+    "C10_2",
+    "C11_2",
+    "C12_3",
+    "C13_2",
+    "C16_2",
+    "D06_1",
+    "D07_1"
+  ],
+  "windows_per_class": {
+    "outside": 406,
+    "inside": 137
+  },
+  "models": [
+    {
+      "carpeta": "results/total_desarrollo",
+      "modelo": "rf",
+      "with_detector": false,
+      "entrenado_con": "data/real/dataset_total_desarrollo.csv",
+      "sesiones_entrenamiento": 66,
+      "avisos_version": [],
+      "metricas": {
+        "accuracy": 0.9576,
+        "balanced_accuracy": 0.9209,
+        "precision_inside": 0.9831,
+        "recall_inside": 0.8467,
+        "f1_inside": 0.9098,
+        "roc_auc": 0.9866,
+        "false_alarm_rate": 0.0049,
+        "miss_rate": 0.1533
+      },
+      "inside_detectados_1pct": 0.8613
+    },
+    {
+      "carpeta": "results/total_desarrollo",
+      "modelo": "gb",
+      "with_detector": false,
+      "entrenado_con": "data/real/dataset_total_desarrollo.csv",
+      "sesiones_entrenamiento": 66,
+      "avisos_version": [],
+      "metricas": {
+        "accuracy": 0.9669,
+        "balanced_accuracy": 0.9367,
+        "precision_inside": 0.9917,
+        "recall_inside": 0.8759,
+        "f1_inside": 0.9302,
+        "roc_auc": 0.9811,
+        "false_alarm_rate": 0.0025,
+        "miss_rate": 0.1241
+      },
+      "inside_detectados_1pct": 0.9124
+    },
+    {
+      "carpeta": "results/total_desarrollo",
+      "modelo": "svm",
+      "with_detector": false,
+      "entrenado_con": "data/real/dataset_total_desarrollo.csv",
+      "sesiones_entrenamiento": 66,
+      "avisos_version": [],
+      "metricas": {
+        "accuracy": 0.9429,
+        "balanced_accuracy": 0.9401,
+        "precision_inside": 0.8533,
+        "recall_inside": 0.9343,
+        "f1_inside": 0.892,
+        "roc_auc": 0.977,
+        "false_alarm_rate": 0.0542,
+        "miss_rate": 0.0657
+      },
+      "inside_detectados_1pct": 0.7518
+    },
+    {
+      "carpeta": "results/total_desarrollo_detector",
+      "modelo": "rf",
+      "with_detector": true,
+      "entrenado_con": "data/real/dataset_total_desarrollo.csv",
+      "sesiones_entrenamiento": 66,
+      "avisos_version": [],
+      "metricas": {
+        "accuracy": 0.9595,
+        "balanced_accuracy": 0.9294,
+        "precision_inside": 0.9675,
+        "recall_inside": 0.8686,
+        "f1_inside": 0.9154,
+        "roc_auc": 0.9922,
+        "false_alarm_rate": 0.0099,
+        "miss_rate": 0.1314
+      },
+      "inside_detectados_1pct": 0.8686
+    },
+    {
+      "carpeta": "results/total_desarrollo_detector",
+      "modelo": "gb",
+      "with_detector": true,
+      "entrenado_con": "data/real/dataset_total_desarrollo.csv",
+      "sesiones_entrenamiento": 66,
+      "avisos_version": [],
+      "metricas": {
+        "accuracy": 0.9613,
+        "balanced_accuracy": 0.9306,
+        "precision_inside": 0.9754,
+        "recall_inside": 0.8686,
+        "f1_inside": 0.9189,
+        "roc_auc": 0.9913,
+        "false_alarm_rate": 0.0074,
+        "miss_rate": 0.1314
+      },
+      "inside_detectados_1pct": 0.8686
+    },
+    {
+      "carpeta": "results/total_desarrollo_detector",
+      "modelo": "svm",
+      "with_detector": true,
+      "entrenado_con": "data/real/dataset_total_desarrollo.csv",
+      "sesiones_entrenamiento": 66,
+      "avisos_version": [],
+      "metricas": {
+        "accuracy": 0.9411,
+        "balanced_accuracy": 0.9437,
+        "precision_inside": 0.8387,
+        "recall_inside": 0.9489,
+        "f1_inside": 0.8904,
+        "roc_auc": 0.9832,
+        "false_alarm_rate": 0.0616,
+        "miss_rate": 0.0511
+      },
+      "inside_detectados_1pct": 0.6277
+    }
+  ]
+}
