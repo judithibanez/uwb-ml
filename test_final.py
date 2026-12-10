@@ -2,7 +2,7 @@
 
     .venv/bin/python test_final.py
     .venv/bin/python test_final.py --models results/total_desarrollo results/total_desarrollo_detector \\
-                                   --test data/real/dataset_total_test.csv --out results/test_final
+                                   --test data/real/dataset_1/dataset_total_test.csv --out results/test_final
 
 Para cada carpeta de --models carga <rf|gb|svm>/model.joblib (entrenados con TODAS las sesiones de
 desarrollo), prepara el test igual que en el entrenamiento (con o sin columnas del detector, según
@@ -83,7 +83,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--models", nargs="+", default=["results/total_desarrollo", "results/total_desarrollo_detector"],
                         help="carpetas de cross_validate.py con <rf|gb|svm>/model.joblib")
-    parser.add_argument("--test", default="data/real/dataset_total_test.csv", help="tabla de la placa del test apartado")
+    parser.add_argument("--test", default="data/real/dataset_1/dataset_total_test.csv", help="tabla de la placa del test apartado")
     parser.add_argument("--out", default="results/test_final", help="carpeta de resultados")
     args = parser.parse_args()
 
@@ -144,7 +144,10 @@ def main():
 
             matrix = confusion_matrix(y, pred, labels=config.CLASSES)
             plots.confusion(matrix, config.CLASSES, f"{title} ({variant}) — test final",
-                            out / f"{folder.name}_{name}_confusion.png")
+                            out / f"{folder.name}_{name}_confusion.png",
+                            f"exactitud equilibrada {metrics['balanced_accuracy']:.1%}\n"
+                            f"falsos INSIDE {metrics['false_alarm_rate']:.1%}, "
+                            f"INSIDE no detectados {metrics['miss_rate']:.1%}")
             aviso = "  ¡aviso de versión de scikit-learn!" if version_warnings else ""
             print(f"{variant:<13} {title:<18} exact. equilibrada {metrics['balanced_accuracy']:.3f} | "
                   f"falsos INSIDE {metrics['false_alarm_rate']:.3f} | INSIDE no detectados {metrics['miss_rate']:.3f}"

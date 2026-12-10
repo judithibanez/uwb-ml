@@ -5,7 +5,7 @@ datasets que entrega el equipo de la placa (dataset_*.xlsx, hoja "Dataset").
 
 Uso:
     python xlsx_to_csv.py                      # convierte todos los .xlsx de data/real
-    python xlsx_to_csv.py data/real/dataset_total_16_11.xlsx
+    python xlsx_to_csv.py data/real/old/dataset_total_16_11.xlsx
     python xlsx_to_csv.py otra_carpeta/        # todos los .xlsx de esa carpeta
     python xlsx_to_csv.py --all-sheets         # además, un CSV por cada hoja
 
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DEFAULT_DIR = Path(__file__).resolve().parent / "data" / "real"
+DEFAULT_DIR = Path(__file__).resolve().parent.parent / "data" / "real"
 MAIN_SHEET = "Dataset"
 
 

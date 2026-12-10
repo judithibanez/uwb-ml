@@ -13,7 +13,7 @@ EN DIRECTO (en el PC con la placa conectada; Windows usa "py" en vez de ".venv/b
 
 CON UNA GRABACIÓN (sin placa; sirve para comprobar que todo coincide con el entrenamiento):
 
-    .venv/bin/python tiempo_real.py grabacion data/real/dataset_B01_1
+    .venv/bin/python tiempo_real.py grabacion data/real/dataset_1/dataset_B01_1
     .venv/bin/python tiempo_real.py grabacion todas
 
     Pasa el cir_clean_all.npy de la grabación imagen a imagen por el mismo código que en directo, y guarda en
@@ -82,8 +82,8 @@ def modo_grabacion(args):
     if args.carpetas == ["todas"]:
         carpetas = []
         for s in sorted(tabla["sesion"].unique()):
-            encontradas = glob.glob(str(RAIZ / "data" / "real" / f"dataset_{s}")) + \
-                          glob.glob(str(RAIZ / "data" / "real" / f"dataset_{s} (1)"))
+            encontradas = glob.glob(str(RAIZ / "data" / "real" / "dataset_1" / f"dataset_{s}")) + \
+                          glob.glob(str(RAIZ / "data" / "real" / "dataset_1" / f"dataset_{s} (1)"))
             carpetas += encontradas[:1]
     else:
         carpetas = args.carpetas
@@ -225,7 +225,7 @@ def main():
     parser.add_argument("--umbral", type=float, default=UMBRAL)
     parser.add_argument("--entrar", type=int, default=N_ENTRAR, help="ventanas seguidas por encima para pasar a INSIDE")
     parser.add_argument("--salir", type=int, default=N_SALIR, help="ventanas seguidas por debajo para volver a OUTSIDE")
-    parser.add_argument("--tabla", default=str(RAIZ / "data" / "real" / "dataset_total.csv"),
+    parser.add_argument("--tabla", default=str(RAIZ / "data" / "real" / "dataset_1" / "dataset_total.csv"),
                         help="grabacion: tabla de la placa con la que comparar los rasgos")
     parser.add_argument("--salida", default=str(RAIZ / "results" / "tiempo_real"), help="grabacion: carpeta de resultados")
     parser.add_argument("--sin-comparar", action="store_true", help="grabacion: no comparar con la tabla (más rápido)")

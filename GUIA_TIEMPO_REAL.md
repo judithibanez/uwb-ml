@@ -96,11 +96,21 @@ Lo que va después del puerto se le pasa a `main.py`, por ejemplo `py tiempo_rea
    Apunta más o menos a qué hora empieza cada prueba.
 4. Para terminar, pulsa **Ctrl+C** en la terminal. Así `main.py` guarda todo antes de cerrarse.
 
+### Opcional: verlo en el navegador
+
+Con la captura en marcha, abre **otra** terminal en la carpeta del proyecto:
+
+```bat
+py ui\server.py --source tiempo_real --live placa\UWB_proyecto_v4\codigo_radar
+```
+
+Abre <http://127.0.0.1:8000>. Sale INSIDE / OUTSIDE, la probabilidad, la distancia y el ángulo de la placa en un radar, y **PUERTA ABIERTA** cuando el estado es INSIDE y la placa mide 1,5 m o menos. Más detalles en `ui\README.md`.
+
 ## 7. Qué guardar para revisarlo después
 
 - **El texto de la terminal**, sobre todo si sale algún error.
 - **La carpeta de la captura**, `placa\UWB_proyecto_v4\codigo_radar\cir_<fecha>\`, sobre todo:
-  - `tiempo_real.csv`: una fila por decisión, con los rasgos, `p_inside` y el estado.
+  - `tiempo_real.csv`: una fila por decisión, con los rasgos, `p_inside`, el estado y la medida de la placa (presencia, distancia y ángulo).
   - `cir_clean_all.npy`: el CIR sin fondo de las dos antenas. Con él se comprueba que los rasgos en directo salen igual que en el entrenamiento.
 - **Las horas de cada prueba.**
 

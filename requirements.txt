@@ -9,3 +9,6 @@ pytest
 # Solo para tiempo_real.py en-vivo (el programa de la placa los usa para hablar con ella)
 pyserial
 pyzmq
+# Solo para la interfaz web (ui/server.py)
+fastapi
+uvicorn[standard]

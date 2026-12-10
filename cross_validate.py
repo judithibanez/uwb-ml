@@ -1,7 +1,7 @@
 """Validación cruzada de los tres modelos con un dataset de la placa. Es el comando principal.
 
-    .venv/bin/python cross_validate.py --data data/real/dataset_total_16_11.csv
-    .venv/bin/python cross_validate.py --data data/real/dataset_total_20_11.csv --note "añade B21-B25"
+    .venv/bin/python cross_validate.py --data data/real/dataset_1/dataset_total_desarrollo.csv
+    .venv/bin/python cross_validate.py --data data/real/dataset_2/dataset_total.csv --note "dataset_2"
 
 Cómo se valida:
   - 5 pliegues por SESIONES ENTERAS: en cada pliegue se entrena con el 80 % de las sesiones y se
@@ -99,7 +99,7 @@ def main():
     args = parser.parse_args()
 
     if not is_board_table(args.data):
-        raise SystemExit("--data tiene que ser la tabla de la placa (.csv o .xlsx). Para carpetas de CIR usa train_all.py")
+        raise SystemExit("--data tiene que ser la tabla de la placa (.csv o .xlsx). Para carpetas de CIR usa synthetic/train_all.py")
     out = Path(args.out) if args.out else default_out(args.data)
     t0 = time.time()
     table = build_board_table(args.data, args.with_detector)
@@ -168,8 +168,13 @@ def main():
         model_dir = out / name
         model_dir.mkdir(exist_ok=True)
         matrix = confusion_matrix(pooled["label"], pooled["pred"], labels=config.CLASSES)
+        def ms(m):
+            return f"{means[m]:.1%} ± {stds[m] * 100:.1f}"
+        confusion_note = (f"Recuentos: las ventanas de los {runs['split'].nunique()} tests sumadas.\n"
+                          f"Media por test (la de la tabla): exactitud equilibrada {ms('balanced_accuracy')},\n"
+                          f"falsos INSIDE {ms('false_alarm_rate')}, INSIDE no detectados {ms('miss_rate')}")
         plots.confusion(matrix, config.CLASSES,
-                        f"{module.TITLE} — {runs['split'].nunique()} tests juntos", model_dir / "confusion.png")
+                        f"{module.TITLE} — {runs['split'].nunique()} tests juntos", model_dir / "confusion.png", confusion_note)
         if rankings[name]:
             ranking = pd.concat(rankings[name], axis=1).mean(axis=1).sort_values(ascending=False)
             ranking.round(4).rename("importance").to_csv(model_dir / "importance.csv")

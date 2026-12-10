@@ -362,7 +362,7 @@ def trajectories_plot(tracks, limits, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--data", default="data/real/dataset_total_16_11.csv")
+    parser.add_argument("--data", default="data/real/old/dataset_total_16_11.csv")
     parser.add_argument("--out", default="results/abrir_16_11")
     parser.add_argument("--repeats", type=int, default=6)
     parser.add_argument("--steps", type=int, default=5, help="variables como máximo en la selección hacia delante")

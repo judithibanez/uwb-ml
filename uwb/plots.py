@@ -26,10 +26,13 @@ def model_color(name):
     return SERIES[index % len(SERIES)]
 
 
-def confusion(matrix, classes, title, out):
-    """Matriz de confusión con recuentos y porcentaje por fila (lo que había de verdad)."""
+def confusion(matrix, classes, title, out, note=None):
+    """Matriz de confusión con recuentos y porcentaje por fila (lo que había de verdad).
+
+    note: texto debajo de la matriz (por ejemplo, las métricas que salen en la tabla de resultados).
+    """
     share = matrix / np.maximum(matrix.sum(axis=1, keepdims=True), 1)
-    fig, ax = plt.subplots(figsize=(4.6, 3.8))
+    fig, ax = plt.subplots(figsize=(4.6, 3.8 + (0.18 * (note.count("\n") + 1) + 0.25 if note else 0)))
     ax.imshow(share, cmap="Blues", vmin=0, vmax=1)
     for i in range(len(classes)):
         for j in range(len(classes)):
@@ -40,7 +43,11 @@ def confusion(matrix, classes, title, out):
     ax.set_title(title, fontsize=11)
     for spine in ax.spines.values():
         spine.set_visible(False)
-    fig.tight_layout()
+    if note:
+        fig.text(0.5, 0.015, note, ha="center", va="bottom", fontsize=8, color=TEXT_2)
+        fig.tight_layout(rect=(0, 0.06 + 0.045 * note.count("\n"), 1, 1))
+    else:
+        fig.tight_layout()
     fig.savefig(out, dpi=130)
     plt.close(fig)
 
@@ -105,7 +112,7 @@ TERMS = {"fa": "Falso INSIDE", "fa_plural": "falsos INSIDE", "fa_long": "dice IN
 
 
 def _pct(v):
-    return f"{v:.0%}" if v >= 0.1 or v == 0 else f"{v:.1%}"
+    return f"{v:.1%}"
 
 
 def _short(title):
@@ -121,17 +128,19 @@ def _style_pct_axis(ax, axis="y"):
 
 
 def _strip(ax, runs, names, column, title, lower_is_better):
-    """Cada punto es un pliegue; al lado, la media y de p10 a p90 de los pliegues."""
+    """Cada punto es un pliegue; al lado, la media ± desviación de los pliegues (las cifras de la tabla)."""
     rng = np.random.default_rng(0)
     for k, (name, part) in enumerate(names):
         values = part[column].to_numpy(float)
         values = values[np.isfinite(values)]
         ax.scatter(k + rng.uniform(-0.16, 0.16, len(values)), values, s=18, color=model_color(name),
                    alpha=0.6, linewidths=0)
-        mean, lo, hi = values.mean(), np.percentile(values, 10), np.percentile(values, 90)
+        mean, sd = values.mean(), values.std(ddof=1)
+        lo, hi = max(mean - sd, 0), min(mean + sd, 1)
         ax.plot([k + 0.3, k + 0.3], [lo, hi], color=TEXT, linewidth=1.2, solid_capstyle="round")
         ax.scatter([k + 0.3], [mean], s=42, color=TEXT, zorder=3, edgecolors="white", linewidths=1.5)
-        ax.text(k + 0.38, mean, _pct(mean), va="center", fontsize=8.5, color=TEXT)
+        ax.text(k + 0.36, mean, f"{_pct(mean)}\n± {sd * 100:.1f}", va="center", fontsize=8, color=TEXT,
+                linespacing=1.1)
     ax.set_xticks(range(len(names)), [_short(p["title"].iloc[0]) for _, p in names])
     ax.set_xlim(-0.45, len(names) - 0.2)
     _style_pct_axis(ax)
@@ -170,13 +179,14 @@ def _tradeoff(ax, preds, names, terms):
     ax.set_xlabel(f"{terms['fa']} ({terms['fa_long']})")
     ax.set_ylabel(terms["tpr"])
     ax.set_title("D · Qué se gana y se pierde al mover el umbral\n"
-                 "(todas las ventanas de test de todos los pliegues; punto = umbral actual)",
+                 "(todas las ventanas de test de los 30 pliegues juntas; punto = umbral actual, con las ventanas "
+                 "juntas,\npor eso no es exactamente la media de A y B)",
                  fontsize=10, loc="left")
     ax.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.3, 0.04), fontsize=8.5)
 
 
 def _by_scenario(ax, runs, names, scenario_cols):
-    """Acierto por situación: media de los pliegues y de p10 a p90. Eje recortado: son puntos, no barras."""
+    """Acierto por situación: media ± desviación de los pliegues. Eje recortado: son puntos, no barras."""
     known = [c for c in (f"escenario {s}" for s in SCENARIO_LABELS) if c in scenario_cols]
     columns = known + [c for c in scenario_cols if c not in known]
     offsets = np.linspace(-0.22, 0.22, len(names)) if len(names) > 1 else [0]
@@ -186,7 +196,8 @@ def _by_scenario(ax, runs, names, scenario_cols):
             values = part[column].dropna().to_numpy(float)
             if not len(values):
                 continue
-            mean, lo, hi = values.mean(), np.percentile(values, 10), np.percentile(values, 90)
+            mean, sd = values.mean(), values.std(ddof=1)
+            lo, hi = max(mean - sd, 0), min(mean + sd, 1)
             lows.append(lo)
             ax.plot([lo, hi], [i + dy, i + dy], color=model_color(name), linewidth=2, solid_capstyle="round")
             ax.scatter([mean], [i + dy], s=46, color=model_color(name), edgecolors="white", linewidths=1.5, zorder=3)
@@ -200,7 +211,7 @@ def _by_scenario(ax, runs, names, scenario_cols):
     ax.set_xlim(left, 1.045)
     _style_pct_axis(ax, "x")
     ax.spines["left"].set_visible(False)
-    ax.set_title("E · Acierto por situación\n(punto = media, línea = p10 a p90; eje recortado)",
+    ax.set_title("E · Acierto por situación\n(punto = media, línea = ± desviación)",
                  fontsize=10, loc="left")
 
 
@@ -228,7 +239,7 @@ def cv_comparison(runs, preds, scenario_cols, out, subtitle):
     handles = [matplotlib.lines.Line2D([], [], marker="o", linestyle="", markersize=8, color=model_color(n),
                                        label=p["title"].iloc[0]) for n, p in names]
     handles.append(matplotlib.lines.Line2D([], [], marker="o", linestyle="-", markersize=6, color=TEXT,
-                                           label="media y de p10 a p90"))
+                                           label="media ± desviación de los 30 pliegues"))
     fig.legend(handles=handles, frameon=False, ncol=len(handles), loc="upper center", bbox_to_anchor=(0.5, 0.995))
     fig.text(0.5, 0.952, subtitle, ha="center", fontsize=8.5, color=TEXT_2)
     fig.subplots_adjust(top=0.87, bottom=0.07, left=0.06, right=0.98)

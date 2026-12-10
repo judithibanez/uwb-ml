@@ -8,7 +8,7 @@ Por defecto simula el caso real: una sola sala, sin sesiones.csv.
 """
 import argparse
 
-from uwb.simulator import generate_dataset
+from simulator import generate_dataset
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

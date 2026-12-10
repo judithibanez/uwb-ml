@@ -207,6 +207,20 @@ class HiloEnVivo(threading.Thread):
         self.parar = threading.Event()
         self.forma = None
 
+    def medida_placa(self):
+        """Detector propio de la placa: presencia, distancia (cm) y ángulo (grados) de su última notificación.
+        La placa solo avisa cuando cambia («Presence Detected» / «Presence Lost»), así que la última medida vale
+        hasta que avisa de que ya no hay nadie, igual que en el live.csv que leía la interfaz."""
+        ultima = getattr(self.st, "presence_last", None)
+        if ultima is None:
+            return {}
+        with self.st.presence_lock:
+            ultima = dict(ultima)
+        hay = ultima.get("t") is not None and bool(ultima.get("present"))
+        return {"placa_presencia": int(hay),
+                "placa_dist_cm": ultima["dist_cm"] if hay else np.nan,
+                "placa_aoa_deg": ultima["aoa_deg"] if hay else np.nan}
+
     def run(self):
         while not self.parar.wait(self.intervalo_s):
             with self.st.live_lock:                         # solo se copian las imágenes nuevas: el bloqueo dura poco
@@ -220,6 +234,7 @@ class HiloEnVivo(threading.Thread):
                 resultado = self.clf.push(imagen)
                 if resultado is None:
                     continue
+                resultado.update(self.medida_placa())
                 if self.registro is None:
                     ruta = self.ruta_csv or (os.path.join(self.st.cir_dir, "tiempo_real.csv") if self.st.cir_dir else None)
                     self.registro = RegistroCSV(ruta) if ruta else False

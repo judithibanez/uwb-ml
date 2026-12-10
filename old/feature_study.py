@@ -1,6 +1,6 @@
 """Qué variables de la tabla de la placa sirven más a cada modelo (RF, GB, SVM).
 
-    .venv/bin/python feature_study.py --data data/real/dataset_total_16_11.csv
+    .venv/bin/python feature_study.py --data data/real/old/dataset_total_16_11.csv
 
 Usa exactamente los mismos 30 tests que cross_validate.py (5 pliegues por sesiones x 6
 repeticiones, semilla 0) y prueba muchos subconjuntos de variables:

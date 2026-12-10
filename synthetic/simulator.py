@@ -18,8 +18,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .config import BLOCK_SAMPLES, FRAME_RATE_HZ, SAMPLE_OFFSET, TAP_M, WAVELENGTH_M
-from .dataset import ML_FILE, save_ml_csv, write_metadata
+from uwb.config import BLOCK_SAMPLES, FRAME_RATE_HZ, SAMPLE_OFFSET, TAP_M, WAVELENGTH_M
+from uwb.dataset import ML_FILE, save_ml_csv, write_metadata
 
 PULSE_SIGMA_TAPS = 1.0     # pulso de 2 ns muestreado a 1 ns
 COUPLING_AMP = 27000.0     # pico de acoplamiento medido en las primeras grabaciones

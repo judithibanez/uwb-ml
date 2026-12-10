@@ -29,7 +29,7 @@ CHART_LABELS = ["Exactitud\nequilibrada", "F1 inside", "Detecta a quien\nestá d
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--results", default="results")
+    parser.add_argument("--results", default=str(Path(__file__).resolve().parent / "results"))
     args = parser.parse_args()
 
     files = sorted(Path(args.results).glob("*/metrics.json"))

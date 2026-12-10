@@ -1,7 +1,7 @@
 resultados,fecha,dataset,hash,sesiones,ventanas,detector,modelo,exactitud_equilibrada,falsos_inside,inside_no_detectados,inside_detectados_1pct,nota
-results/total_desarrollo,2026-12-03 17:25,data/real/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,False,Random Forest,0.9315,0.0308,0.1061,0.8267,ejecución final limpia
-results/total_desarrollo,2026-12-03 17:25,data/real/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,False,Gradient Boosting,0.9292,0.0534,0.0881,0.8001,ejecución final limpia
-results/total_desarrollo,2026-12-03 17:25,data/real/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,False,SVM (RBF),0.9189,0.0758,0.0864,0.572,ejecución final limpia
-results/total_desarrollo_detector,2026-12-03 17:27,data/real/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,True,Random Forest,0.9336,0.0342,0.0985,0.808,"ejecución final limpia, con detector"
-results/total_desarrollo_detector,2026-12-03 17:27,data/real/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,True,Gradient Boosting,0.9383,0.0403,0.0831,0.8112,"ejecución final limpia, con detector"
-results/total_desarrollo_detector,2026-12-03 17:27,data/real/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,True,SVM (RBF),0.9338,0.0795,0.0528,0.5584,"ejecución final limpia, con detector"
+results/total_desarrollo,2026-12-07 12:32,data/real/dataset_1/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,False,Random Forest,0.9315,0.0308,0.1061,0.8267,ejecución final limpia
+results/total_desarrollo,2026-12-07 12:32,data/real/dataset_1/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,False,Gradient Boosting,0.9292,0.0534,0.0881,0.8001,ejecución final limpia
+results/total_desarrollo,2026-12-07 12:32,data/real/dataset_1/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,False,SVM (RBF),0.9189,0.0758,0.0864,0.572,ejecución final limpia
+results/total_desarrollo_detector,2026-12-07 12:34,data/real/dataset_1/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,True,Random Forest,0.9336,0.0342,0.0985,0.808,"ejecución final limpia, con detector"
+results/total_desarrollo_detector,2026-12-07 12:34,data/real/dataset_1/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,True,Gradient Boosting,0.9383,0.0403,0.0831,0.8112,"ejecución final limpia, con detector"
+results/total_desarrollo_detector,2026-12-07 12:34,data/real/dataset_1/dataset_total_desarrollo.csv,c77a1e856fa8,66,1328,True,SVM (RBF),0.9338,0.0795,0.0528,0.5584,"ejecución final limpia, con detector"

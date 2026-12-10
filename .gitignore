@@ -16,11 +16,11 @@ placa/UWB_proyecto_v4/codigo_radar/dataset_*/
 claude/
 .claude/
 
-# Resultados: la carpeta results/ se sube entera (png, modelos, npy, todo)
+# Resultados: las carpetas results/ se suben enteras (png, modelos, npy, todo); también synthetic/results/
 !results/
 !results/**
-!results_synthetic/**/*.png
-!results_synthetic/**/*.joblib
+!synthetic/results/
+!synthetic/results/**
 
 # ...menos la basura de macOS, también dentro de results/
 .DS_Store
