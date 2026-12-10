@@ -317,6 +317,20 @@ py tiempo_real.py en-vivo COM10
 | `--sin-ventana` | no abre la ventana de INSIDE / OUTSIDE |
 | `--ver-cir` | deja que `main.py` escriba su línea `[CIR]` de cada imagen (por defecto se calla, para que se vean las decisiones) |
 
+### Reducir el retraso
+
+La ventana de 40 imágenes (~3 s) y las 2 ventanas seguidas que hacen falta para cambiar de estado hacen que pasar de INSIDE a OUTSIDE tarde ~7 s (y de OUTSIDE a INSIDE ~2 s): al salir, la ventana aún tiene datos de «persona dentro». Sin reentrenar, se reduce así:
+
+- **`--todas`**: escribe todas las decisiones en el CSV, no solo los cambios. La interfaz recibe datos continuos.
+- **`--salir 1`**: vuelve a OUTSIDE con 1 sola ventana por debajo del umbral, en vez de 2. Ahorra ~1 s al salir. Riesgo: una ventana con ruido puede marcar OUTSIDE estando dentro.
+- **`PASO = 5`** en `uwb/tiempo_real.py` (línea 49, por defecto 10): decide cada 5 imágenes (~0,4 s) en vez de cada 10 (~0,75 s). Usa algo más de CPU.
+
+```bat
+py tiempo_real.py en-vivo COM10 noplot --todas --salir 1
+```
+
+Reducir `VENTANA` ayudaría más, pero obliga a reentrenar el modelo.
+
 ### En un Mac
 
 El puerto es del estilo `/dev/cu.usbmodem1101` (sale con `.venv/bin/python -m serial.tools.list_ports`). **Hay que lanzarlo con `noplot`**:
