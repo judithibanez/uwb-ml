@@ -46,7 +46,7 @@ M_POR_TAP = 0.15
 MIN_IMAGENES = 20            # con menos imágenes con datos no se calcula nada
 # Igual que dataset_total.csv: ventana y paso en imágenes (2 s y 0,5 s a 20 imágenes por segundo)
 VENTANA = 40
-PASO = 10
+PASO = 5
 
 RASGOS_CIR = ["energia_cerca_db", "energia_lejos_db", "pico_residuo_db", "tap_pico_residuo_m", "tap_fuerte_m",
               "coherencia_RX", "dif_fase_RX_grados", "ratio_potencia_RX_db"]

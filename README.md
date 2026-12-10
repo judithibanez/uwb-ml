@@ -393,7 +393,7 @@ Estar en la zona no basta: quien pasa de largo a 0,5–1 m (B14, B15) o se acerc
 - Comparar una regla sencilla («en la zona y se acerca, o lleva quieto más de X s») con un clasificador de ML.
 - Hacen falta más grabaciones de los casos NO (B14, B15, B17) y de acercarse y entrar.
 
-La lista completa de lo que falta está en la to-do list del proyecto: https://claude.ai/artifact/SAHNZVqmGMXTJxmfCo7kXY
+
 
 ## Estructura del proyecto
 
