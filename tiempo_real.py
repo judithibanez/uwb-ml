@@ -44,7 +44,8 @@ COLOR = {INSIDE: "#e34948", OUTSIDE: "#1baf7a", SIN_DATOS: "#52514e"}
 def linea(r, umbral):
     p = "  --  " if np.isnan(r["p_inside"]) else f"{r['p_inside']:.2f}"
     marca = "#" * int(round(20 * r["p_inside"])) if not np.isnan(r["p_inside"]) else ""
-    return f"{time.strftime('%H:%M:%S')}  p_inside {p} |{marca:<20}| umbral {umbral:.2f}  ->  {r['estado']}"
+    aviso = f"  |  vel={r.get('pendiente_m_s', 0):+.2f} m/s  |  {'>>> ENCENDER OTRA PLACA <<<' if r.get('encender_otra_placa') else 'APAGADA'}"
+    return f"{time.strftime('%H:%M:%S')}  p_inside {p} |{marca:<20}| umbral {umbral:.2f}  ->  {r['estado']}{aviso}"
 
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -96,12 +97,14 @@ def modo_grabacion(args):
         clf = ClasificadorPuerta(args.modelo, args.umbral, args.entrar, args.salir)
         registro = RegistroCSV(str(out / f"{sesion}.csv"))
         decisiones = []
-        for imagen in cir:
-            r = clf.push(imagen)
+        for i, imagen in enumerate(cir):
+            r = clf.push(imagen, t_s=i / 20.0)
             if r is not None:
-                r["t_grabacion_s"] = round(r["imagen"] / 20.0, 2)   # tiempo nominal, como en la tabla (20 imágenes/s)
+                r["t_grabacion_s"] = round(r["imagen"] / 20.0, 2)
                 registro.escribir(r)
                 decisiones.append(r)
+                if args.todas or r.get("encender_otra_placa"):
+                    print(linea(r, args.umbral))
         d = pd.DataFrame(decisiones)
         filas = tabla[tabla["sesion"] == sesion]
         etiqueta = ", ".join(sorted(filas["etiqueta"].unique())) if len(filas) else "(no está en la tabla)"
@@ -136,6 +139,7 @@ def ventana_estado(clf, st, umbral, span_s=30.0):
     texto = fig.text(0.5, 0.86, "esperando datos…", ha="center", va="center", fontsize=30, fontweight="bold",
                      color=COLOR[SIN_DATOS])
     sub = fig.text(0.5, 0.74, "", ha="center", va="center", fontsize=10, color="#52514e")
+    aviso_placa = fig.text(0.5, 0.66, "", ha="center", va="center", fontsize=13, fontweight="bold", color="#d97706")
     ax = fig.add_axes([0.1, 0.12, 0.85, 0.5])
     (curva,) = ax.plot([], [], color="#2a78d6", linewidth=2)
     ax.axhline(umbral, color="#52514e", linewidth=1)
@@ -171,6 +175,7 @@ def ventana_estado(clf, st, umbral, span_s=30.0):
         sub.set_text("" if np.isnan(r["p_inside"]) else
                      f"p_inside {r['p_inside']:.2f} · INSIDE tras {clf.decision.n_entrar} ventanas seguidas por encima "
                      f"del umbral, OUTSIDE tras {clf.decision.n_salir} por debajo")
+        aviso_placa.set_text("ENCENDER OTRA PLACA" if r.get("encender_otra_placa") else "")
 
     fig._animacion = FuncAnimation(fig, actualizar, interval=200, cache_frame_data=False)
     return fig
@@ -193,12 +198,14 @@ def modo_en_vivo(args, resto):
         salida = cir_capture.output                          # (solo en esta ejecución; el archivo no se toca)
         cir_capture.output = lambda s: None if str(s).startswith("[CIR]") else salida(s)
 
-    anterior = {"estado": None}
+    anterior = {"estado": None, "encender": None}
 
     def al_decidir(r):
-        if args.todas or r["estado"] != anterior["estado"]:
+        encender = r.get("encender_otra_placa", False)
+        if args.todas or r["estado"] != anterior["estado"] or encender != anterior["encender"]:
             print(linea(r, args.umbral), flush=True)
         anterior["estado"] = r["estado"]
+        anterior["encender"] = encender
 
     hilo = HiloEnVivo(st, clf, al_decidir=al_decidir, ruta_csv=os.path.abspath(args.csv) if args.csv else None)
     if "noplot" not in resto and not args.sin_ventana:

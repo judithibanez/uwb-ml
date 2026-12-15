@@ -129,6 +129,53 @@ class Decision:
             self.estado = OUTSIDE
         return self.estado
 
+class DetectorOtraPlaca:
+    """Detecta si alguien está en rango (INSIDE) y acercándose a la puerta para activar la otra placa."""
+
+    def __init__(self, rango_m=1.5, ventana_s=2.0, umbral_vel=-0.15, max_delta_fase=45.0, retencion_s=4.0):
+        self.rango_m = rango_m
+        self.ventana_s = ventana_s
+        self.umbral_vel = umbral_vel
+        self.max_delta_fase = max_delta_fase
+        self.retencion_s = retencion_s
+        self.reiniciar()
+
+    def reiniciar(self):
+        self.hist = deque()
+        self.ultimo_disparo_t = -1e9
+
+    def actualizar(self, t_s, estado, dist_m, fase_deg):
+        if estado == SIN_DATOS:
+            self.reiniciar()
+            return {"pendiente_m_s": np.nan, "encender_otra_placa": False, "accion_otra_placa": ""}
+
+        if np.isfinite(dist_m) and np.isfinite(fase_deg):
+            self.hist.append((t_s, float(dist_m), float(fase_deg)))
+        while self.hist and (t_s - self.hist[0][0]) > self.ventana_s:
+            self.hist.popleft()
+
+        pendiente = 0.0
+        frontal = True
+        if len(self.hist) >= 3:
+            ts = np.array([h[0] for h in self.hist])
+            ds = np.array([h[1] for h in self.hist])
+            if (ts[-1] - ts[0]) >= 0.4:
+                pendiente = float(np.polyfit(ts - ts[0], ds, 1)[0])
+            delta_fase = abs(((self.hist[-1][2] - self.hist[0][2] + 180.0) % 360.0) - 180.0)
+            frontal = delta_fase < self.max_delta_fase
+
+        en_rango = (estado == INSIDE) and (not np.isfinite(dist_m) or dist_m <= self.rango_m)
+        se_acerca = pendiente < self.umbral_vel
+
+        if en_rango and se_acerca and frontal:
+            self.ultimo_disparo_t = t_s
+
+        encender = (t_s - self.ultimo_disparo_t) <= self.retencion_s
+        return {
+            "pendiente_m_s": round(pendiente, 3),
+            "encender_otra_placa": encender,
+            "accion_otra_placa": "encender otra placa" if encender else "",
+        }
 
 class ClasificadorPuerta:
     """El CIR limpio entra imagen a imagen; cada `paso` imágenes sale una decisión."""
@@ -139,6 +186,7 @@ class ClasificadorPuerta:
         self.modelo, self.columnas = self.bundle["model"], self.bundle["features"]
         self.i_inside = list(self.modelo.classes_).index(POSITIVE)
         self.decision = Decision(umbral, n_entrar, n_salir)
+        self.detector_placa = DetectorOtraPlaca()
         self.paso = paso
         self.ventana = deque(maxlen=VENTANA)
         self.n_imagenes = 0             # imágenes recibidas desde el principio
@@ -149,13 +197,14 @@ class ClasificadorPuerta:
         """Vacía la ventana y la decisión (por ejemplo, tras volver a capturar el fondo)."""
         self.ventana.clear()
         self.desde_ultima = 0
+        self.detector_placa.reiniciar()
         self.decision.reiniciar()
 
     def probabilidad(self, rasgos):
         X = prepare_features(pd.DataFrame([rasgos]), with_detector=False)[self.columnas]
         return float(self.modelo.predict_proba(X)[0, self.i_inside])
 
-    def push(self, imagen):
+    def push(self, imagen, dist_m=np.nan, t_s=None):
         imagen = np.asarray(imagen)
         if imagen.ndim != 2 or imagen.shape[0] < 2 or imagen.shape[1] < TAPS.stop:
             raise ValueError(f"cada imagen tiene que ser (antenas >= 2, muestras >= {TAPS.stop}); llega {imagen.shape}")
@@ -165,14 +214,21 @@ class ClasificadorPuerta:
         if len(self.ventana) < VENTANA or self.desde_ultima < self.paso:
             return None
         self.desde_ultima = 0
-        resultado = {"imagen": self.n_imagenes - 1, "t_epoch": time.time()}
+        t_actual = time.time() if t_s is None else float(t_s)
+        resultado = {"imagen": self.n_imagenes - 1, "t_epoch": t_actual}
         rasgos = rasgos_ventana(np.array(self.ventana))
         if rasgos is None:
             self.decision.reiniciar()
             resultado.update({c: np.nan for c in RASGOS_CIR}, p_inside=np.nan, estado=SIN_DATOS)
+            resultado.update(self.detector_placa.actualizar(resultado["t_epoch"], SIN_DATOS, np.nan, np.nan))
         else:
             p = self.probabilidad(rasgos)
-            resultado.update(rasgos, p_inside=p, estado=self.decision.actualizar(p))
+            estado = self.decision.actualizar(p)
+            resultado.update(rasgos, p_inside=p, estado=estado)
+            d_uso = dist_m if np.isfinite(dist_m) else rasgos["tap_fuerte_m"]
+            resultado.update(self.detector_placa.actualizar(
+                resultado["t_epoch"], estado, d_uso, rasgos["dif_fase_RX_grados"]
+            ))
         self.ultimo = resultado
         return resultado
 
@@ -220,25 +276,40 @@ class HiloEnVivo(threading.Thread):
         return {"placa_presencia": int(hay),
                 "placa_dist_cm": ultima["dist_cm"] if hay else np.nan,
                 "placa_aoa_deg": ultima["aoa_deg"] if hay else np.nan}
-
     def run(self):
+        try:
+            import presence_detect
+            det_radar = presence_detect.det
+        except Exception:
+            det_radar = None
+
         while not self.parar.wait(self.intervalo_s):
-            with self.st.live_lock:                         # solo se copian las imágenes nuevas: el bloqueo dura poco
+            with self.st.live_lock:
                 nuevas = self.st.cir_clean_all[self.siguiente:]
                 self.siguiente += len(nuevas)
+                dist_trk = (
+                    det_radar.trk_h[-1]
+                    if (det_radar is not None and det_radar.present and det_radar.trk_h)
+                    else np.nan
+                )
             for imagen in nuevas:
-                imagen = np.asarray(imagen)
-                if self.forma is not None and imagen.shape != self.forma:
-                    self.clf.reiniciar()                    # ha cambiado el formato del CIR: se empieza de cero
-                self.forma = imagen.shape
-                resultado = self.clf.push(imagen)
+                medida = self.medida_placa()
+                dist_m = float(dist_trk) if np.isfinite(dist_trk) else np.nan
+                resultado = self.clf.push(imagen, dist_m=dist_m)
                 if resultado is None:
                     continue
-                resultado.update(self.medida_placa())
+                resultado.update(medida)
                 if self.registro is None:
-                    ruta = self.ruta_csv or (os.path.join(self.st.cir_dir, "tiempo_real.csv") if self.st.cir_dir else None)
-                    self.registro = RegistroCSV(ruta) if ruta else False
-                if self.registro:
+                    import os
+                    ruta = self.ruta_csv or (
+                        os.path.join(self.st.cir_dir, "tiempo_real.csv")
+                        if getattr(self.st, "cir_dir", None) else None
+                    )
+                    if ruta:
+                        self.registro = RegistroCSV(ruta)
+                if self.registro is not None:
                     self.registro.escribir(resultado)
-                if self.al_decidir:
+                if self.al_decidir is not None:
                     self.al_decidir(resultado)
+        if self.registro is not None and hasattr(self.registro, "cerrar"):
+            self.registro.cerrar()
