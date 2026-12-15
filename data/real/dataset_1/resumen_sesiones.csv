@@ -1,0 +1,140 @@
+sesion,fotogramas,duracion_total_s,duracion_detector_s,presencia_detector_pct,detector,ventanas,etiqueta
+A01_1,581,29.1,13.9,0,reconstruido,24,FUERA_NO_ZONA_O_NADIE
+A01_2,558,27.9,12.2,0,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+A01_3,440,22.0,8.1,0,reconstruido,13,FUERA_NO_ZONA_O_NADIE
+A02_1,681,34.0,12.8,0,reconstruido,22,FUERA_NO_ZONA_O_NADIE
+A02_2,463,23.1,17.0,0,reconstruido,31,FUERA_NO_ZONA_O_NADIE
+A02_3,550,27.5,10.8,0,reconstruido,18,FUERA_NO_ZONA_O_NADIE
+A03_1,545,27.2,12.1,78,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+A03_2,540,27.0,12.1,78,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+A03_3,510,25.5,11.8,61,reconstruido,20,FUERA_NO_ZONA_O_NADIE
+A04_2,561,28.1,10.1,81,reconstruido,17,FUERA_NO_ZONA_O_NADIE
+A04_3,482,24.1,9.6,84,reconstruido,16,FUERA_NO_ZONA_O_NADIE
+B01_1,560,28.0,9.6,92,reconstruido,16,FUERA_ZONA
+B01_2,481,24.1,7.5,89,reconstruido,12,FUERA_ZONA
+B01_3,466,23.3,7.2,90,reconstruido,11,FUERA_ZONA
+B02_1,516,25.8,10.1,91,reconstruido,17,FUERA_ZONA
+B02_2,466,23.3,8.6,70,reconstruido,14,FUERA_ZONA
+B02_3,503,25.1,8.6,85,reconstruido,14,FUERA_ZONA
+B03_1,460,23.0,8.3,82,reconstruido,13,FUERA_ZONA
+B03_2,459,22.9,8.4,81,reconstruido,13,FUERA_ZONA
+B03_3,650,32.5,13.1,81,reconstruido,23,FUERA_ZONA
+B04_1,567,28.4,12.3,88,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+B04_2,595,29.8,12.4,84,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+B04_3,607,30.4,13.4,84,reconstruido,23,FUERA_NO_ZONA_O_NADIE
+B05_1,620,31.0,14.4,75,reconstruido,25,FUERA_NO_ZONA_O_NADIE
+B05_2,634,31.7,14.0,82,reconstruido,25,FUERA_NO_ZONA_O_NADIE
+B05_3,618,30.9,13.7,77,en vivo,24,FUERA_NO_ZONA_O_NADIE
+B07_d1,471,23.6,8.9,86,reconstruido,14,FUERA_ZONA
+B07_d2,454,22.7,8.2,83,reconstruido,13,FUERA_ZONA
+B07_d3,472,23.6,7.9,81,reconstruido,12,FUERA_ZONA
+B07_i1,476,23.8,8.6,80,reconstruido,14,FUERA_ZONA
+B07_i2,464,23.2,7.9,86,reconstruido,12,FUERA_ZONA
+B07_i3,476,23.8,9.4,82,reconstruido,15,FUERA_ZONA
+B08_d1,448,22.4,8.7,82,reconstruido,14,FUERA_ZONA
+B08_d2,524,26.2,10.0,68,reconstruido,17,FUERA_ZONA
+B08_d3,443,22.1,8.5,86,reconstruido,14,FUERA_ZONA
+B08_i1,433,21.6,7.9,80,reconstruido,12,FUERA_ZONA
+B08_i2,442,22.1,8.5,73,reconstruido,14,FUERA_ZONA
+B08_i3,456,22.8,8.3,77,reconstruido,13,FUERA_ZONA
+B09_1,434,21.7,7.8,86,reconstruido,12,FUERA_ZONA
+B09_2,440,22.0,8.6,84,reconstruido,14,FUERA_ZONA
+B09_3,460,23.0,9.1,87,reconstruido,15,FUERA_ZONA
+B10_1.30_1,486,24.3,8.3,83,reconstruido,13,FUERA_ZONA
+B10_1.30_2,488,24.4,10.6,69,reconstruido,18,FUERA_ZONA
+B10_1.30_3,443,22.1,8.6,84,reconstruido,14,FUERA_ZONA
+B10_1.70_1,445,22.2,8.6,80,reconstruido,14,FUERA_NO_ZONA_O_NADIE
+B10_1.70_2,451,22.6,9.2,78,reconstruido,15,FUERA_NO_ZONA_O_NADIE
+B10_1.70_3,445,22.2,9.1,82,reconstruido,15,FUERA_NO_ZONA_O_NADIE
+B11_1,567,28.4,14.4,80,reconstruido,0,PENDIENTE (faltan tramos)
+B11_2,587,29.4,15.2,79,reconstruido,0,PENDIENTE (faltan tramos)
+B11_3,620,31.0,16.6,66,reconstruido,0,PENDIENTE (faltan tramos)
+B12_d1,605,30.2,14.7,76,reconstruido,0,PENDIENTE (faltan tramos)
+B12_d2,566,28.3,14.4,78,reconstruido,0,PENDIENTE (faltan tramos)
+B12_d3,625,31.2,17.2,66,reconstruido,0,PENDIENTE (faltan tramos)
+B12_i1,598,29.9,15.8,70,reconstruido,0,PENDIENTE (faltan tramos)
+B12_i2,566,28.3,14.2,77,reconstruido,0,PENDIENTE (faltan tramos)
+B12_i3,589,29.4,15.0,74,reconstruido,0,PENDIENTE (faltan tramos)
+B14_di1,538,26.9,11.9,88,reconstruido,0,PENDIENTE (faltan tramos)
+B14_di2,601,30.1,16.3,66,reconstruido,0,PENDIENTE (faltan tramos)
+B14_di3,621,31.1,15.7,68,reconstruido,0,PENDIENTE (faltan tramos)
+B14_id1,535,26.8,13.2,80,reconstruido,0,PENDIENTE (faltan tramos)
+B14_id2,519,25.9,12.2,87,reconstruido,0,PENDIENTE (faltan tramos)
+B14_id3,517,25.9,12.3,87,reconstruido,0,PENDIENTE (faltan tramos)
+B15_di1,542,27.1,13.4,80,reconstruido,0,PENDIENTE (faltan tramos)
+B15_di2,579,28.9,14.7,90,reconstruido,0,PENDIENTE (faltan tramos)
+B15_di3,520,26.0,12.2,90,reconstruido,0,PENDIENTE (faltan tramos)
+B15_id1,515,25.8,12.1,88,reconstruido,0,PENDIENTE (faltan tramos)
+B15_id2,518,25.9,12.4,87,reconstruido,0,PENDIENTE (faltan tramos)
+B15_id3,531,26.6,12.7,88,reconstruido,0,PENDIENTE (faltan tramos)
+B16_di1,516,25.8,12.3,87,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+B16_di2,529,26.4,12.5,85,reconstruido,22,FUERA_NO_ZONA_O_NADIE
+B16_di3,521,26.1,12.4,87,reconstruido,21,FUERA_NO_ZONA_O_NADIE
+B16_id1,555,27.8,13.9,75,reconstruido,24,FUERA_NO_ZONA_O_NADIE
+B16_id2,547,27.4,13.7,80,reconstruido,24,FUERA_NO_ZONA_O_NADIE
+B16_id3,600,30.0,16.1,69,reconstruido,29,FUERA_NO_ZONA_O_NADIE
+B17_1,548,27.4,13.9,76,reconstruido,0,PENDIENTE (faltan tramos)
+B17_2,625,31.2,17.4,74,reconstruido,0,PENDIENTE (faltan tramos)
+B17_3,621,31.1,17.4,75,reconstruido,0,PENDIENTE (faltan tramos)
+B18_1,532,26.6,13.1,78,reconstruido,0,PENDIENTE (faltan tramos)
+B18_2,522,26.1,11.2,69,reconstruido,0,PENDIENTE (faltan tramos)
+B18_3,560,28.0,14.3,68,reconstruido,0,PENDIENTE (faltan tramos)
+B21_1,562,28.1,14.4,73,reconstruido,0,PENDIENTE (faltan tramos)
+B21_2,597,29.9,16.1,65,reconstruido,0,PENDIENTE (faltan tramos)
+B21_3,536,26.8,13.3,81,reconstruido,0,PENDIENTE (faltan tramos)
+B22_1,634,31.7,18.0,64,reconstruido,0,PENDIENTE (faltan tramos)
+B22_2,553,27.6,13.4,79,reconstruido,0,PENDIENTE (faltan tramos)
+B22_3,616,30.8,14.5,74,reconstruido,0,PENDIENTE (faltan tramos)
+C01_1,486,24.3,8.2,64,reconstruido,13,DENTRO
+C01_2,514,25.7,11.1,51,reconstruido,19,DENTRO
+C01_3,461,23.1,8.2,39,reconstruido,13,DENTRO
+C02_1,428,21.4,6.3,66,reconstruido,9,DENTRO
+C02_2,462,23.1,8.6,0,reconstruido,14,DENTRO
+C02_3,459,22.9,8.3,26,reconstruido,13,DENTRO
+C03_1,492,24.6,8.9,0,reconstruido,14,DENTRO
+C03_2,403,20.1,5.6,0,reconstruido,8,DENTRO
+C03_3,434,21.7,7.3,0,reconstruido,11,DENTRO
+C05_1,488,24.4,9.5,32,reconstruido,16,DENTRO
+C05_2,402,20.1,6.0,0,reconstruido,9,DENTRO
+C05_3,402,20.1,5.6,0,reconstruido,8,DENTRO
+C06_1,552,27.6,13.2,0,reconstruido,23,DENTRO
+C06_2,519,25.9,11.7,0,reconstruido,20,DENTRO
+C06_3,513,25.6,10.6,0,reconstruido,18,DENTRO
+C07_1,540,27.0,12.3,0,reconstruido,21,DENTRO
+C07_3,517,25.9,11.1,0,reconstruido,19,DENTRO
+C08_1,586,29.3,14.9,0,reconstruido,26,DENTRO
+C08_2,538,26.9,12.8,0,reconstruido,22,DENTRO
+C08_3,496,24.8,10.7,0,reconstruido,18,DENTRO
+C10_1,667,33.4,19.4,69,reconstruido,35,DENTRO
+C10_2,637,31.9,16.8,75,reconstruido,30,DENTRO
+C10_3,627,31.4,16.9,62,reconstruido,30,DENTRO
+C11_1,672,33.6,19.1,0,reconstruido,35,DENTRO
+C11_2,656,32.8,18.7,0,reconstruido,34,DENTRO
+C11_3,818,40.9,26.3,17,reconstruido,49,DENTRO
+C12_1,655,32.8,18.3,42,reconstruido,33,DENTRO
+C12_2,545,27.2,12.8,0,reconstruido,22,DENTRO
+C12_3,627,31.4,17.5,0,reconstruido,32,DENTRO
+C13_1,695,34.8,19.8,87,reconstruido,36,DENTRO
+C13_2,595,29.8,15.1,72,reconstruido,27,DENTRO
+C13_3,645,32.2,17.9,76,reconstruido,32,DENTRO
+C16_1,755,37.8,23.4,91,reconstruido,43,FUERA_ZONA
+C16_2,587,29.4,14.7,84,reconstruido,26,FUERA_ZONA
+C16_3,618,30.9,15.9,79,reconstruido,28,FUERA_ZONA
+D01_1,701,35.0,21.1,79,reconstruido,0,PENDIENTE (faltan tramos)
+D01_2,802,40.1,21.3,81,reconstruido,0,PENDIENTE (faltan tramos)
+D01_3,650,32.5,15.8,86,reconstruido,0,PENDIENTE (faltan tramos)
+D02_1,531,26.6,12.5,83,reconstruido,0,PENDIENTE (faltan tramos)
+D02_2,547,27.4,13.1,78,reconstruido,0,PENDIENTE (faltan tramos)
+D02_3,618,30.9,17.2,62,reconstruido,0,PENDIENTE (faltan tramos)
+D03_1,699,35.0,20.9,64,reconstruido,0,PENDIENTE (faltan tramos)
+D03_2,668,33.4,18.5,95,reconstruido,0,PENDIENTE (faltan tramos)
+D03_3,563,28.1,14.0,87,reconstruido,0,PENDIENTE (faltan tramos)
+D04_1,639,31.9,17.5,77,reconstruido,0,PENDIENTE (faltan tramos)
+D04_2,674,33.7,16.0,74,reconstruido,0,PENDIENTE (faltan tramos)
+D04_3,590,29.5,15.1,76,reconstruido,0,PENDIENTE (faltan tramos)
+D06_1,619,30.9,15.8,84,reconstruido,28,DENTRO
+D06_2,628,31.4,16.7,83,reconstruido,30,DENTRO
+D06_3,626,31.3,15.9,62,reconstruido,28,DENTRO
+D07_1,472,23.6,9.3,79,reconstruido,15,FUERA_ZONA
+D07_2,558,27.9,12.8,67,reconstruido,22,FUERA_ZONA
+D07_3,501,25.1,7.3,62,reconstruido,11,FUERA_ZONA

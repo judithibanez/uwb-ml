@@ -1,0 +1,17 @@
+﻿Bloque,ID,Escenario,Etiqueta,Notas
+1. Rellenar huecos,C07,"Quieto a 1 m de la puerta, dentro",DENTRO,"Sustituye a C07_2, que está vacía"
+2. Escenarios difíciles,D07,"Alguien de dentro abre a otra persona que está fuera, a 1 m",FUERA_ZONA,"La persona de fuera, quieta a 1 m todo el rato"
+2. Escenarios difíciles,D07b (nuevo),"Como D07, pero la persona de fuera está a 2 m",FUERA_NO_ZONA_O_NADIE,"Es el «contrario» de D07: se abre la puerta, pero nadie está en la zona"
+2. Escenarios difíciles,D06,Abrir la puerta y volver a cerrarla sin salir,DENTRO,"Una vez despacio y otra deprisa. 4,45 empieza a abrir la puerta"
+2. Escenarios difíciles,B03,"De pie frente a la puerta a 1,5 m",FUERA_ZONA,Medir bien la distancia: es el límite de la zona
+2. Escenarios difíciles,B09,Sentado a 1 m,FUERA_ZONA,Altura de la silla 45cm
+2. Escenarios difíciles,B10 (nuevo),"Borde de la zona, quieto a 1,40 m",FUERA_ZONA,"Distancia nueva, para afinar el borde. Nombre: B10_1.40_1"
+2. Escenarios difíciles,B10 (nuevo),"Borde de la zona, quieto a 1,60 m",FUERA_NO_ZONA_O_NADIE,"Distancia nueva, para afinar el borde. Nombre: B10_1.60_1"
+3. Escenarios por tramos,B11,Quieto a 3 m durante 5 s → andar de frente hasta 1 m → quieto 10 s,FUERA_NO_ZONA_O_NADIE → FUERA_ZONA,"Ha llegado a 1m al seg 5,25"
+3. Escenarios por tramos,B13,Quieto a 1 m durante 10 s → alejarse hasta 3 m → quieto 5 s,FUERA_ZONA → FUERA_NO_ZONA_O_NADIE,
+3. Escenarios por tramos,B17,Quieto a 3 m 5 s → acercarse hasta 1 m → quedarse 3 s → volver a 3 m,FUERA_NO_ZONA_O_NADIE → FUERA_ZONA → FUERA_NO_ZONA_O_NADIE,
+3. Escenarios por tramos,D02,"Quieto fuera a 1 m 3 s → abrir, entrar y cerrar → quieto dentro",FUERA_ZONA → DENTRO,"El cambio es al cruzar la puerta. Abre la puerta en 8,29s"
+4. Nuevos con etiqueta fija,C17 (nuevo),"Una persona andando dentro, cerca de la puerta, y otra quieta fuera a 2 m",DENTRO,"Hay dos personas, pero ninguna en la zona: para el modelo es OUTSIDE. Confirmar que el nombre C17 está libre"
+5. Otra persona (solo test),B01,"De pie a 0,5 m",FUERA_ZONA,No usar para entrenar. Anotar altura y complexión de la persona
+5. Otra persona (solo test),B02,"De pie a 1,0 m",FUERA_ZONA,No usar para entrenar. Anotar altura y complexión de la persona
+5. Otra persona (solo test),B04,"De pie a 2,0 m",FUERA_NO_ZONA_O_NADIE,No usar para entrenar. Anotar altura y complexión de la persona

@@ -1,0 +1,17 @@
+sesion,fotogramas,duracion_total_s,duracion_detector_s,presencia_detector_pct,detector,ventanas,etiqueta
+C07_rep,652,32.6,13.2,0,en vivo,23,DENTRO
+B01_rep,648,32.4,14.5,90,en vivo,25,FUERA_ZONA
+B02_rep,548,27.4,12.8,91,en vivo,22,FUERA_ZONA
+B03_rep,595,29.8,15.5,82,en vivo,28,FUERA_ZONA
+B04_rep,653,32.6,16.4,92,en vivo,29,FUERA_NO_ZONA_O_NADIE
+B09_rep,641,32.0,15.8,88,en vivo,28,FUERA_ZONA
+B10_rep140,584,29.2,13.8,86,en vivo,24,FUERA_ZONA
+B10_rep160,600,30.0,14.3,87,en vivo,25,FUERA_NO_ZONA_O_NADIE
+B11_rep,542,27.1,12.4,75,en vivo,0,PENDIENTE (faltan tramos)
+B13_rep,813,40.6,23.3,96,en vivo,0,PENDIENTE (faltan tramos)
+B17_rep,764,38.2,23.3,88,en vivo,0,PENDIENTE (faltan tramos)
+C17_rep,627,31.4,17.0,85,en vivo,0,SIN ETIQUETA
+D02_rep,626,31.3,17.2,88,en vivo,0,PENDIENTE (faltan tramos)
+D06_rep,614,30.7,14.1,66,en vivo,25,DENTRO
+D07_rep,579,28.9,14.0,81,en vivo,24,FUERA_ZONA
+D07b_rep,574,28.7,14.0,80,en vivo,0,SIN ETIQUETA
