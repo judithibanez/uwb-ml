@@ -145,27 +145,54 @@ def fases_de_sesion(carpeta, ml_dir=None):
 
 
 # ------------------------------------------------------------------------------------------------------------------
-def dibujar_base(fig=None):
+def dibujar_base(fig=None, ax=None):
+    """Radar de fondo (semicirculo, zona ciega y zona de desbloqueo). Con `ax` (ejes polares ya creados) lo dibuja ahi,
+    por ejemplo dentro del panel unico de panel_vivo.py; sin `ax`, en una figura propia."""
     import matplotlib.pyplot as plt
-    fig = fig or plt.figure(figsize=(8, 4.4), facecolor="#0b1d12", dpi=100)
-    ax = fig.add_axes([0.0, 0.07, 1.0, 0.86], projection="polar", facecolor="#0e2a18")
+    FONDO, ANILLO, TXT, TXT2, ACENTO = "#0a1424", "#24406a", "#9ab8e0", "#5f7fa8", "#2dd4bf"
+    if ax is not None:
+        fig = ax.figure
+        ax.set_facecolor(FONDO)
+    else:
+        fig = fig or plt.figure(figsize=(9, 5.6), facecolor="#060d18", dpi=100)
+        # el eje polar reserva un cuadrado entero y centra el semicirculo dentro: la linea base queda en la mitad del cuadrado menos R/2
+        ax = fig.add_axes([0.1333, -0.1247, 0.7333, 1.1786], projection="polar", facecolor=FONDO)
     ax.set_theta_zero_location("N")
     ax.set_theta_direction(-1)                     # positivo a la derecha
     ax.set_thetamin(-90); ax.set_thetamax(90)
     ax.set_rlim(0, R_MAX)
+    th = np.linspace(-np.pi / 2, np.pi / 2, 240)
+    # bandas alternas entre anillos (da profundidad) y anillos de distancia
+    for i, r0 in enumerate(np.arange(0.0, R_MAX, 0.5)):
+        if i % 2 == 0:
+            ax.fill_between(th, r0, min(r0 + 0.5, R_MAX), color="#10223f", alpha=0.55, zorder=0, linewidth=0)
     ax.set_rticks([0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5])
-    ax.set_yticklabels(["0.5 m", "1", "1.5", "2", "2.5", "3", "3.5"], fontsize=8)
-    ax.tick_params(axis="y", labelcolor="#7fdc9a")
-    ax.set_rlabel_position(-87)
-    ax.set_thetagrids([-90, -60, -30, 0, 30, 60, 90], labels=["-90°", "-60°", "-30°", "0°", "30°", "60°", "90°"], color="#7fdc9a", fontsize=8)
-    ax.grid(color="#2e6b43", linewidth=0.7)
-    ax.spines["polar"].set_color("#2e6b43")
-    th = np.linspace(-np.pi / 2, np.pi / 2, 200)
-    ax.fill_between(th, 0, R_CIEGA, color="#552222", alpha=0.55, zorder=1)
-    ax.fill_between(th, 0, R_UNLOCK, color="#1f7a3a", alpha=0.30, zorder=1)
-    ax.plot(th, np.full_like(th, R_UNLOCK), color="#6df08f", linewidth=1.4, linestyle="--", zorder=2)
-    ax.text(np.radians(-62), R_UNLOCK + 0.12, "unlock 1.5 m", color="#6df08f", fontsize=8, ha="center")
-    ax.plot([0], [0], marker="s", color="#e6e6e6", markersize=7, zorder=5)
+    ax.set_yticklabels([])
+    for r in (0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5):                  # distancias bajo la linea base, a los dos lados
+        for lado in (-np.pi / 2, np.pi / 2):
+            ax.annotate("%.1f%s" % (r, " m" if r == 3.5 else ""), xy=(lado, r), xytext=(0, -5), textcoords="offset points",
+                        ha="center", va="top", fontsize=7.5, color=TXT2, family="monospace", annotation_clip=False)
+    ang = [-90, -60, -30, 0, 30, 60, 90]
+    ax.set_thetagrids(ang, labels=["L 90°", "L 60°", "L 30°", "0°", "R 30°", "R 60°", "R 90°"], fontsize=8.5, family="monospace")
+    ax.tick_params(axis="x", labelcolor=TXT, pad=7)
+    ax.grid(color=ANILLO, linewidth=0.8, alpha=0.9)
+    ax.set_axisbelow(True)
+    ax.spines["polar"].set_visible(False)
+    # marcas de grado en el borde exterior (cada 10 grados; mas largas cada 30)
+    for g in range(-90, 91, 10):
+        t = np.radians(g); largo = 0.16 if g % 30 == 0 else 0.08
+        ax.plot([t, t], [R_MAX - largo, R_MAX], color=TXT2, linewidth=0.9 if g % 30 == 0 else 0.6, zorder=2)
+    ax.plot(th, np.full_like(th, R_MAX), color="#3b5f96", linewidth=1.6, zorder=2)
+    # zona ciega y zona de desbloqueo
+    ax.fill_between(th, 0, R_CIEGA, facecolor="#7f1d1d", alpha=0.45, hatch="////", edgecolor="#b91c1c", linewidth=0, zorder=1)
+    ax.fill_between(th, R_CIEGA, R_UNLOCK, color=ACENTO, alpha=0.20, zorder=1, linewidth=0)
+    ax.plot(th, np.full_like(th, R_UNLOCK), color=ACENTO, linewidth=1.6, linestyle=(0, (5, 3)), zorder=2)
+    ax.text(np.radians(-58), R_UNLOCK + 0.10, "UNLOCK ZONE  1.5 m", color=ACENTO, fontsize=8.5, fontweight="bold", ha="center", family="monospace")
+    ax.text(np.radians(0), R_CIEGA * 0.55, "BLIND", color="#fca5a5", fontsize=7, ha="center", va="center", family="monospace")
+    # eje central (0 grados) y sensor en el origen
+    ax.plot([0, 0], [0, R_MAX], color=TXT2, linewidth=0.7, linestyle=":", zorder=2)
+    ax.plot([0], [0], marker="o", color="#e2ecff", markersize=9, markeredgecolor="#3b82f6", markeredgewidth=2.2, zorder=7, clip_on=False)
+    ax.annotate("RADAR", xy=(0, 0), xytext=(0, -17), textcoords="offset points", color=TXT, fontsize=8, fontweight="bold", ha="center", va="top", family="monospace", annotation_clip=False)
     return fig, ax
 
 

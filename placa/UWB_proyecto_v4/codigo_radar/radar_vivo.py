@@ -37,24 +37,24 @@ class RadarVivo:
         """(estado, punto): punto = dict con dist_m, angulo_deg, coherencia, o None; estado = texto para la pantalla."""
         st, det = self.st, self.det
         if st.bg_capture["active"]:
-            return "CAPTURANDO FONDO (sala vacia): no te muevas", None
+            return "CAPTURING BACKGROUND (empty room): do not move", None
         with st.live_lock:
             n = min(len(st.cir_clean_all), len(st.cir_times))
             if n < 50 or len(det.t) == 0:
-                return "esperando datos...", None
+                return "waiting for data...", None
             k = min(self.n_cir, n)
             cir = np.array(st.cir_clean_all[n - k:n])
             tf = np.array(st.cir_times[n - k:n], dtype=float)
             t_det, pres, dist = float(det.t[-1]), int(det.present_h[-1]), float(det.trk_h[-1])
         if self.reloj() - tf[-1] > 1.5:
-            return "sin datos del radar", None
+            return "no radar data", None
         if not pres or not np.isfinite(dist):
-            return "sin presencia", None
+            return "no presence", None
         p = self.pr.posicion(cir, tf, t_det, dist)
         if p is None:
-            return "ventana incompleta", None
+            return "incomplete window", None
         if p["coherencia"] < rp.COH_MIN:
-            return "coherencia baja (%.2f)" % p["coherencia"], None
+            return "low coherence (%.2f)" % p["coherencia"], None
         return "", p
 
     def paso(self):
@@ -73,7 +73,7 @@ class RadarVivo:
             a, d = self.suave
             self.hist.append((ahora, np.radians(a), d))
             self.punto.set_data([np.radians(a)], [d])
-            zona = "EN ZONA" if d <= rp.R_UNLOCK else "fuera de zona"
+            zona = "IN ZONE" if d <= rp.R_UNLOCK else "outside zone"
             self.txt.set_text("dist %.2f m   ang %+4.0f°   coh %.2f   %s" % (d, a, p["coherencia"], zona))
         h = [x for x in self.hist if ahora - x[0] <= self.estela_s]
         self.hist = h
@@ -82,10 +82,10 @@ class RadarVivo:
     # ------------------------------------------------------------------------------------------------------------
     def crear_figura(self):
         self.fig, ax = rp.dibujar_base()
-        self.estela, = ax.plot([], [], "-", color="#9af5b4", linewidth=1.2, alpha=0.6, zorder=3)
-        self.punto, = ax.plot([], [], "o", color="#ffd24d", markersize=13, markeredgecolor="white", zorder=6)
-        self.txt = self.fig.text(0.03, 0.96, "", color="#b8f5c8", fontsize=10, va="top", family="monospace")
-        self.fig.text(0.03, 0.045, "RADAR EN VIVO", color="#7fdc9a", fontsize=9, va="bottom")
+        self.estela, = ax.plot([], [], "-", color="#5eead4", linewidth=1.6, alpha=0.55, zorder=3)
+        self.punto, = ax.plot([], [], "o", color="#fbbf24", markersize=14, markeredgecolor="white", markeredgewidth=1.6, zorder=6)
+        self.txt = self.fig.text(0.03, 0.96, "", color="#cfe3ff", fontsize=10, va="top", family="monospace", fontweight="bold")
+        self.fig.text(0.03, 0.045, "LIVE RADAR", color="#5f7fa8", fontsize=9, va="bottom")
         return self.fig
 
     def _actualizar(self, _):

@@ -7,9 +7,9 @@ EN DIRECTO (en el PC con la placa conectada; Windows usa "py" en vez de ".venv/b
 
     Arranca el main.py de la placa (placa/UWB_proyecto_v4/codigo_radar) tal cual, con sus ventanas y sus teclas
     ('b' captura el fondo con la sala vacía). Lo que va detrás de COMxx se le pasa a main.py (label=..., noplot...).
-    Además, abre una ventana con INSIDE / OUTSIDE en grande y la probabilidad de los últimos 30 s, escribe una
+    Además, todo va en UNA sola ventana (panel_vivo.py): INSIDE / OUTSIDE en grande con la probabilidad de los últimos 30 s, el radar, el CIR y la distancia, escribe una
     línea por decisión en la consola y guarda todo en tiempo_real.csv, dentro de la carpeta cir_... de la captura.
-    No se cambia ningún archivo de la placa.
+    El panel está en panel_vivo.py (carpeta de la placa); con --ventanas-separadas vuelven las tres ventanas de antes.
 
 CON UNA GRABACIÓN (sin placa; sirve para comprobar que todo coincide con el entrenamiento):
 
@@ -209,7 +209,11 @@ def modo_en_vivo(args, resto):
 
     hilo = HiloEnVivo(st, clf, al_decidir=al_decidir, ruta_csv=os.path.abspath(args.csv) if args.csv else None)
     if "noplot" not in resto and not args.sin_ventana:
-        ventana_estado(clf, st, args.umbral)
+        if args.ventanas_separadas:                          # como antes: una ventana por gráfica (más lento)
+            ventana_estado(clf, st, args.umbral)
+        else:                                                # por defecto: UNA ventana con estado, radar, CIR y distancia
+            from panel_vivo import run_panel
+            main_placa.run_live_plot = lambda handler: run_panel(handler, clf, args.umbral)
     hilo.start()
     os.chdir(CODIGO_RADAR)                                  # como al lanzar main.py a mano: la carpeta cir_... va ahí
     print(f"Las capturas de la placa se guardan en {CODIGO_RADAR}{os.sep}cir_...")
@@ -238,6 +242,8 @@ def main():
     parser.add_argument("--sin-comparar", action="store_true", help="grabacion: no comparar con la tabla (más rápido)")
     parser.add_argument("--csv", help="en-vivo: dónde guardar las decisiones (por defecto, en la carpeta cir_... de la captura)")
     parser.add_argument("--todas", action="store_true", help="en-vivo: escribir todas las decisiones, no solo los cambios")
+    parser.add_argument("--ventanas-separadas", action="store_true",
+                        help="en-vivo: las tres ventanas de antes (estado, gráfica y radar) en vez del panel único")
     parser.add_argument("--sin-ventana", action="store_true", help="en-vivo: no abrir la ventana INSIDE / OUTSIDE")
     parser.add_argument("--ver-cir", action="store_true", help="en-vivo: dejar que main.py escriba una línea por imagen")
     args, resto = parser.parse_known_args()
